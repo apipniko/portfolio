@@ -225,6 +225,15 @@
       .work-card { width: 100%; min-height: 290px; padding: 32px 24px; }
       .about-split { grid-template-columns: 1fr; }
     }
+
+
+    .work-stack {
+      font-family: var(--font-display); font-size: 0.78rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--coral); margin-bottom: 10px;
+    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .reveal.in-view { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
@@ -248,9 +257,9 @@
     <div class="shapes" aria-hidden="true">
       <svg class="shape" data-depth="20" style="top:14%;left:8%" width="34" height="34" viewBox="0 0 34 34"><polygon points="17,2 32,30 2,30" fill="none" stroke="#f06449" stroke-width="2"/></svg>
       <svg class="shape" data-depth="35" style="top:22%;right:18%" width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="none" stroke="#5b63d3" stroke-width="2.5"/></svg>
-      <svg class="shape" data-depth="15" style="bottom:20%;left:14%" width="26" height="26" viewBox="0 0 26 26"><path d="M4 13h18M13 4v18" stroke="#f59e0b" stroke-width="2.5"/></svg>
+      <svg class="shape" data-depth="15" style="bottom:10%;left:7%" width="26" height="26" viewBox="0 0 26 26"><path d="M4 13h18M13 4v18" stroke="#f59e0b" stroke-width="2.5"/></svg>
       <svg class="shape" data-depth="40" style="bottom:26%;right:12%" width="40" height="24" viewBox="0 0 40 24"><path d="M2 12c6-10 12 10 18 0s12 10 18 0" fill="none" stroke="#f06449" stroke-width="2"/></svg>
-      <svg class="shape" data-depth="25" style="top:64%;left:48%" width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="3" width="16" height="16" transform="rotate(25 11 11)" fill="none" stroke="#ffffff" stroke-width="2"/></svg>
+      <svg class="shape" data-depth="25" style="top:38%;right:26%" width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="3" width="16" height="16" transform="rotate(25 11 11)" fill="none" stroke="#ffffff" stroke-width="2"/></svg>
     </div>
 
     <div class="hero-inner">
@@ -273,6 +282,7 @@
       <span class="scroll-line"></span>
     </a>
   </header>
+
 
   <section id="works" class="works">
     <div style="max-width:1120px;margin:0 auto;">
@@ -406,9 +416,10 @@
     ];
 
     document.getElementById('worksList').innerHTML = WORKS.map((w, i) => `
-      <article class="work-card" style="--card-bg:${w.bg}">
+      <article class="work-card reveal" style="--card-bg:${w.bg}">
         <span class="work-num">${w.num}</span>
         <div class="work-content">
+          <div class="work-stack">${w.stack}</div>
           <h3>${w.title}</h3>
           <p>${w.subtitle}</p>
           <button type="button" class="btn-wipe" data-case="${i}">
@@ -420,7 +431,7 @@
     `).join('');
 
     document.getElementById('expGrid').innerHTML = EXPERIMENTS.map(e => `
-      <a class="exp-card" href="${e.url}" target="_blank" rel="noreferrer">
+      <a class="exp-card reveal" href="${e.url}" target="_blank" rel="noreferrer">
         <div>
           <div class="exp-idx">${e.idx}</div>
           <h4>${e.title}</h4>
@@ -505,6 +516,17 @@
         status.textContent = err.message;
       }
     });
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </body>
 </html>
