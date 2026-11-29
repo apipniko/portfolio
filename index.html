@@ -145,8 +145,8 @@
     .work-card:hover::after { transform: translateX(0); }
 
     .work-num {
-      position: absolute; top: 24px; right: 36px; z-index: 3;
-      font-family: var(--font-display); font-size: clamp(4.5rem, 9vw, 8rem);
+      position: absolute; top: 20px; right: 32px; z-index: 3;
+      font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem);
       font-weight: 800; line-height: 1; color: rgba(255, 255, 255, 0.12);
       transition: transform 0.4s var(--ease), color 0.4s var(--ease);
     }
@@ -175,7 +175,7 @@
     .exp-card p { font-size: 0.9rem; color: var(--muted); }
     .exp-tag { margin-top: 20px; font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--indigo); }
 
-    footer { background: var(--dark); color: var(--light); padding: 64px 6vw; text-align: center; }
+    footer { background: var(--dark); color: var(--light); padding: 56px 6vw 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin: 24px 0; font-family: var(--font-display); font-size: 0.95rem; }
     .footer-links a:hover { color: var(--coral); }
     .footer-copy { font-size: 0.82rem; color: #8c90a6; }
@@ -226,6 +226,7 @@
       .hero-inner { margin-left: 0; }
       .hero-badge { font-size: 0.7rem; padding: 6px 12px; letter-spacing: 0.06em; }
       .hero-social { display: none; }
+      .hero-portrait { display: none; }
       .work-card { width: 100%; min-height: 260px; padding: 28px 22px; }
       .work-num { font-size: 4rem; right: 20px; top: 16px; }
       .work-content h3 { font-size: 1.5rem; }
@@ -327,6 +328,68 @@
       .cursor-ring.active { width: 46px; height: 46px; background: rgba(240, 100, 73, 0.14); }
     }
     @media (pointer: coarse) { .cursor-ring { display: none; } }
+
+    .hero-portrait {
+      position: absolute; right: 10vw; top: 52%; transform: translateY(-50%);
+      width: clamp(400px, 42vw, 640px); aspect-ratio: 2/3;
+      z-index: 3; pointer-events: none;
+      right: 17vw;
+      mask-image: linear-gradient(to bottom, #000 78%, transparent 98%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 98%);
+      filter: drop-shadow(0 24px 48px rgba(0,0,0,0.5));
+      opacity: 0.95;
+    }
+    .hero-portrait img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      mix-blend-mode: screen;
+    }
+
+    /* ---- TECH STACK & GET IN TOUCH ---- */
+    .stack-sec { background: var(--dark); }
+    .stack-inner, .git-inner { max-width: 1120px; margin: 0 auto; }
+    .stack-sec .sec-title { color: var(--white); }
+    .stack-cat { margin-bottom: 40px; }
+    .stack-cat h3 {
+      font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #9ca0b8; margin-bottom: 18px;
+    }
+    .stack-icons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .stack-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-family: var(--font-display); font-size: 0.88rem; color: #e2e4ef;
+      transition: transform 0.25s var(--ease), border-color 0.25s, background 0.25s;
+    }
+    .stack-item:hover { transform: translateY(-3px); border-color: var(--coral); background: rgba(240,100,73,0.1); }
+    .stack-item img { width: 26px; height: 26px; }
+    .git-sec { background: var(--dark); color: var(--white); border-top: 1px solid rgba(255,255,255,0.06); }
+    .git-sec .sec-title { color: var(--white); }
+    .git-cards { display: flex; flex-wrap: wrap; gap: 16px; }
+    .git-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 24px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); color: var(--white);
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .git-card:hover { border-color: var(--coral); background: rgba(240,100,73,0.08); }
+    .git-card svg { color: var(--coral); flex-shrink: 0; }
+    .git-label { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #9ca0b8; }
+    .git-value { font-size: 0.95rem; }
+
+    .work-card { border-left: 3px solid var(--accent, var(--coral)); }
+    .work-year {
+      position: absolute; bottom: 28px; right: 32px; z-index: 3;
+      padding: 4px 12px; font-family: var(--font-display); font-size: 0.78rem;
+      letter-spacing: 0.1em; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18); color: #fff;
+    }
+    .work-metric {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 22px;
+      font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.05em;
+      color: var(--accent, var(--coral));
+    }
+    .work-metric::before { content: '▸'; }
   </style>
 </head>
 <body>
@@ -343,6 +406,7 @@
     </a>
     <div class="nav-links">
       <a href="#works">Case Studies</a>
+      <a href="#stack">Tech Stack</a>
       <a href="#experiments">Experiments</a>
       <button type="button" data-open="aboutModal">Contact</button>
     </div>
@@ -355,6 +419,10 @@
         <rect x="14" y="14" width="44" height="44" transform="rotate(25 36 36)" fill="none" stroke="#f06449" stroke-width="2"/>
       </svg>
       <svg class="shape" data-depth="18" style="bottom:14%;right:34%" width="48" height="24" viewBox="0 0 48 24"><path d="M2 12c5-10 10 10 15 0s10 10 15 0 10 10 15 0" fill="none" stroke="#f06449" stroke-width="2"/></svg>
+    </div>
+
+    <div class="hero-portrait" aria-hidden="true">
+      <img src="avatar.png" alt="" />
     </div>
 
     <div class="hero-inner">
@@ -405,6 +473,38 @@
     </div>
   </section>
 
+  <section id="stack" class="stack-sec">
+    <div class="stack-inner">
+      <p class="sec-eyebrow">Tech Stack</p>
+      <h2 class="sec-title">Tools &amp; Technologies</h2>
+      <div id="stackGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact-sec" class="git-sec">
+    <div class="git-inner reveal">
+      <p class="sec-eyebrow">Get in Touch</p>
+      <h2 class="sec-title">Ayo terhubung.</h2>
+      <p style="color:var(--muted); max-width:520px; margin-bottom:36px;">Terbuka untuk kerja sama proyek, magang, atau freelance — balasan biasanya dalam 1×24 jam.</p>
+      <div class="git-cards">
+        <button type="button" class="git-card" id="copyEmail" title="Klik untuk copy email">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <div>
+            <div class="git-label">Email · klik untuk copy</div>
+            <div class="git-value">afifniko2326@gmail.com</div>
+          </div>
+        </button>
+        <div class="git-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="git-label">Lokasi</div>
+            <div class="git-value">Yogyakarta, Indonesia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <a href="#top" class="logo" style="justify-content:center;">
       <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -419,7 +519,7 @@
       <a href="https://www.tiktok.com/@nicckss___" target="_blank" rel="noreferrer">TikTok</a>
       <a href="#top">Top ↑</a>
     </div>
-    <p class="footer-copy">© 2026 Afif Niko (@apipniko) — Yogyakarta.</p>
+    <p class="footer-copy">© <span id="year"></span> Afif Niko (@apipniko) — Yogyakarta.</p>
   </footer>
 
   <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="About Me and Contact">
@@ -472,6 +572,8 @@
         title: 'Aplikasi Portal',
         subtitle: 'Aplikasi portal mobile lintas-platform berbasis Flutter & Dart.',
         bg: 'linear-gradient(135deg, #252a60 0%, #1c1d25 100%)',
+        accent: '#7c8cff',
+        metric: 'Lintas-platform · 1 codebase',
         role: 'Mobile Developer',
         year: '2026',
         stack: 'Dart, Flutter',
@@ -483,6 +585,8 @@
         title: 'Warung Mbak Upik',
         subtitle: 'Website profil & informasi menu untuk UMKM Warung Mbak Upik.',
         bg: 'linear-gradient(135deg, #1f3a52 0%, #161822 100%)',
+        accent: '#39d0c4',
+        metric: 'UMKM lokal · Responsif penuh',
         role: 'Web Developer',
         year: '2026',
         stack: 'HTML, CSS, JavaScript',
@@ -494,6 +598,8 @@
         title: 'Project APK Mobile',
         subtitle: 'Eksplorasi pengembangan aplikasi mobile berbasis JavaScript.',
         bg: 'linear-gradient(135deg, #2e4038 0%, #1c1d25 100%)',
+        accent: '#7ee787',
+        metric: 'Eksplorasi JS di mobile',
         role: 'Full Stack Learner',
         year: '2026',
         stack: 'JavaScript, Mobile Web',
@@ -505,6 +611,8 @@
         title: 'Kolaborasi Project RPL',
         subtitle: 'Proyek tim Rekayasa Perangkat Lunak berbasis web.',
         bg: 'linear-gradient(135deg, #4b2334 0%, #1c1d25 100%)',
+        accent: '#ff8fa3',
+        metric: 'Kerja tim · Git flow',
         role: 'Front-end Contributor',
         year: '2026',
         stack: 'HTML, CSS, Git Collaboration',
@@ -521,12 +629,14 @@
     ];
 
     document.getElementById('worksList').innerHTML = WORKS.map((w, i) => `
-      <article class="work-card reveal" style="--card-bg:${w.bg}">
+      <article class="work-card reveal" style="--card-bg:${w.bg}; --accent:${w.accent}">
+        <span class="work-year">${w.year}</span>
         <span class="work-num">${w.num}</span>
         <div class="work-content">
           <div class="work-tags">${w.stack.split(',').map(s => `<span class="work-tag">${s.trim()}</span>`).join('')}</div>
           <h3>${w.title}</h3>
           <p>${w.subtitle}</p>
+          <div class="work-metric">${w.metric}</div>
           <button type="button" class="btn-wipe" data-case="${i}">
             <span>Case Study</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -640,6 +750,41 @@
       });
       document.addEventListener('mouseleave', () => { ring.style.opacity = '0'; });
     }
+
+
+    // Tech stack (devicon CDN) — matches GitHub profile
+    const STACK = {
+      'Languages': ['javascript|JavaScript', 'typescript|TypeScript', 'python|Python', 'dart|Dart'],
+      'Frameworks': ['flutter|Flutter', 'react|React', 'express|Express', 'laravel|Laravel'],
+      'Databases': ['mysql|MySQL', 'postgresql|PostgreSQL', 'supabase|Supabase', 'prisma|Prisma'],
+      'Tools & Other': ['nodejs|Node.js', 'docker|Docker', 'cloudflare|Cloudflare', 'figma|Figma', 'githubactions|GitHub Actions']
+    };
+    document.getElementById('stackGrid').innerHTML = Object.entries(STACK).map(([cat, icons]) => `
+      <div class="stack-cat reveal">
+        <h3>${cat}</h3>
+        <div class="stack-icons">
+          ${icons.map(n => {
+            const [id, label] = n.includes('|') ? n.split('|') : [n, n.charAt(0).toUpperCase() + n.slice(1)];
+            const color = (id === 'flutter') ? 'red' : (id === 'prisma' || id === 'bun') ? 'white' : 'original';
+            return `<div class="stack-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${id}/${id}-${color}.svg" alt="${label}" loading="lazy" onerror="this.style.display='none'">${label}</div>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy email
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('afifniko2326@gmail.com');
+        const btn = document.getElementById('copyEmail');
+        const label = btn.querySelector('.git-label');
+        const orig = label.textContent;
+        label.textContent = 'Tercopy ✓';
+        setTimeout(() => { label.textContent = orig; }, 1600);
+      } catch {}
+    });
 
     // Scroll reveal
     const io = new IntersectionObserver((entries) => {
