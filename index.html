@@ -543,9 +543,10 @@
           <p class="sec-eyebrow">Contact</p>
           <h3>Let's talk.</h3>
           <p style="color:#c8cad8;">Punya proyek menarik atau sekadar ingin menyapa? Kirim pesan langsung di sini.</p>
-          <form class="contact-form" id="contactForm" action="https://formsubmit.co/afifniko2326@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="Pesan Baru dari Portofolio!" />
-            <input type="hidden" name="_captcha" value="false" />
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="a9aceacb-63ee-401b-a4bd-94ab6409b87c" />
+            <input type="hidden" name="subject" value="Pesan Baru dari Portofolio!" />
+            <input type="hidden" name="from_name" value="Portofolio Afif Niko" />
             <input type="text" name="name" placeholder="Nama *" required />
             <input type="email" name="email" placeholder="Email *" required />
             <textarea name="message" rows="4" placeholder="Pesan *" required></textarea>
@@ -714,17 +715,17 @@
         if (location.protocol === 'file:') {
           throw new Error('Buka lewat web server (mis. http://localhost:8000), FormSubmit menolak file://.');
         }
-        const res = await fetch('https://formsubmit.co/ajax/afifniko2326@gmail.com', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: new FormData(form)
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === false || data.success === 'false') {
+        if (!res.ok || !data.success) {
           throw new Error(data.message || 'Gagal mengirim (HTTP ' + res.status + ')');
         }
         status.style.color = '#7ee787';
-        status.textContent = 'Pesan terkirim! (Pengiriman pertama: cek inbox/spam untuk aktivasi FormSubmit).';
+        status.textContent = 'Pesan terkirim! Terima kasih, saya akan balas segera.';
         form.reset();
       } catch (err) {
         status.style.color = '#ff7b72';
