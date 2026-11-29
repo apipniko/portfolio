@@ -219,11 +219,30 @@
     .case-meta strong { color: var(--dark); font-family: var(--font-display); }
 
     @media (max-width: 768px) {
+      .nav { padding: 18px 5vw; }
+      .logo { font-size: 1.05rem; white-space: nowrap; }
+      .nav-links { gap: 16px; font-size: 0.78rem; letter-spacing: 0.02em; white-space: nowrap; }
+      .hero { padding: 70px 5vw 60px; }
       .hero-inner { margin-left: 0; }
+      .hero-badge { font-size: 0.7rem; padding: 6px 12px; letter-spacing: 0.06em; }
       .hero-social { display: none; }
-      .nav-links { gap: 18px; font-size: 0.85rem; }
-      .work-card { width: 100%; min-height: 290px; padding: 32px 24px; }
+      .work-card { width: 100%; min-height: 260px; padding: 28px 22px; }
+      .work-num { font-size: 4rem; right: 20px; top: 16px; }
+      .work-content h3 { font-size: 1.5rem; }
       .about-split { grid-template-columns: 1fr; }
+      .about-pane { padding: 32px 24px; }
+      .case-pane { padding: 32px 24px; }
+      section { padding: 70px 5vw; }
+      .sec-title { margin-bottom: 36px; }
+      .modal-box { max-height: 92vh; }
+    }
+    @media (max-width: 420px) {
+      .nav-links { gap: 14px; font-size: 0.72rem; }
+      .hero h1 { font-size: 2.4rem; }
+      .btn-wipe { padding: 12px 20px; font-size: 0.85rem; }
+      .btn-ghost { padding: 11px 18px; font-size: 0.82rem; }
+      .hero-actions { gap: 12px; }
+      .exp-grid { grid-template-columns: 1fr; }
     }
 
 
@@ -339,7 +358,7 @@
     </div>
 
     <div class="hero-inner">
-      <div class="hero-badge"><span class="badge-dot"></span>Available for Collaboration · Yogyakarta</div>
+      <div class="hero-badge"><span class="badge-dot"></span>Open for Collaboration</div>
       <h1>Afif Niko</h1>
       <p class="subtitle">Full Stack Developer</p>
       <div class="hero-actions">
