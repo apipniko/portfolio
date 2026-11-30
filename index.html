@@ -751,17 +751,19 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Copy email
-    document.getElementById('copyEmail').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('afifniko2326@gmail.com');
-        const btn = document.getElementById('copyEmail');
-        const label = btn.querySelector('.git-label');
-        const orig = label.textContent;
-        label.textContent = 'Tercopy ✓';
-        setTimeout(() => { label.textContent = orig; }, 1600);
-      } catch {}
-    });
+    // Copy email (guarded: element may be removed)
+    const copyBtn = document.getElementById('copyEmail');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('afifniko2326@gmail.com');
+          const label = copyBtn.querySelector('.git-label');
+          const orig = label.textContent;
+          label.textContent = 'Tercopy ✓';
+          setTimeout(() => { label.textContent = orig; }, 1600);
+        } catch {}
+      });
+    }
 
     // Scroll reveal
     const io = new IntersectionObserver((entries) => {
