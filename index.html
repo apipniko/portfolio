@@ -27,7 +27,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; font-size: 16px; }
     body {
       font-family: var(--font-body);
       color: var(--on-surface);
@@ -124,6 +124,7 @@
     @media (min-width: 768px) { .nav-cta { display: inline-flex; } }
     .nav-burger {
       display: inline-flex; flex-direction: column; gap: 5px; padding: 10px;
+      min-width: 46px; min-height: 46px; align-items: center; justify-content: center;
       border: 3px solid var(--on-surface); background: #fff; box-shadow: 3px 3px var(--on-surface);
     }
     @media (min-width: 1024px) { .nav-burger { display: none; } }
@@ -135,16 +136,25 @@
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
       font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; min-height: 46px;
       padding: 10px 14px; border: 3px solid var(--on-surface); background: #fff;
       box-shadow: 3px 3px var(--on-surface);
+    }
+    .mobile-menu a.active { background: var(--brick-yellow); }
+    @media (min-width: 1024px) { .mobile-menu.open { display: none; } }
+    @media (max-width: 480px) {
+      .nav-inner { padding: 10px 16px; }
+      .logo { font-size: 1.3rem; }
+      .mobile-menu { padding: 12px 16px; }
     }
 
     /* ===== HERO ===== */
     .hero { padding: 130px 0 40px; }
     .hero-grid {
-      display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center;
     }
-    @media (min-width: 768px) { .hero-grid { grid-template-columns: 7fr 5fr; } }
+    @media (min-width: 768px) { .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+    .hero-grid > * { min-width: 0; }
     .hero-status {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 16px; background: var(--brick-yellow);
@@ -354,8 +364,9 @@
     .view-more-wrap { display: flex; justify-content: center; margin-top: 40px; }
 
     /* ===== ABOUT ===== */
-    .about-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
-    @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .about-grid > * { min-width: 0; }
+    @media (min-width: 1024px) { .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
     .about-card { position: relative; padding: 32px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
     .about-card .float-studs { position: absolute; top: -12px; left: 16px; display: flex; gap: 16px; }
     .about-card .float-studs .stud { width: 16px; height: 16px; background: #fff; }
@@ -443,8 +454,9 @@
       padding: 8px 16px; background: var(--brick-yellow); border: 4px solid var(--on-surface);
       box-shadow: 4px 4px var(--on-surface); margin-bottom: 32px;
     }
-    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
-    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+    .contact-grid > * { min-width: 0; }
+    @media (min-width: 1024px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
     .contact-left h3 {
       font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem);
       font-weight: 800; text-transform: uppercase; line-height: 1.15; margin-bottom: 16px;
@@ -561,6 +573,19 @@
     .delay-200 { transition-delay: 0.2s; }
     .delay-300 { transition-delay: 0.3s; }
     .delay-400 { transition-delay: 0.4s; }
+    @media (max-width: 480px) {
+      .wrap { padding-right: 16px; padding-left: 16px; }
+      .sec-pad { padding-bottom: 88px; }
+      .hero-tag { right: 0; }
+      .skills-grid { grid-template-columns: minmax(0, 1fr); }
+      .skill-card { min-width: 0; }
+      .reveal-left, .reveal-right { transform: translateY(16px); }
+      .modal-title-bar { gap: 8px; padding: 10px 12px; }
+      .modal-title-bar .win-dots { gap: 4px; }
+      .modal-title-bar .win-dots span { width: 11px; height: 11px; }
+      .modal-title-bar h3 { padding-right: 34px; font-size: 10px; overflow-wrap: anywhere; }
+      .modal-body { padding: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -570,7 +595,7 @@
       <a href="#home" class="logo" data-nav>
         AFIF NIKO<span class="logo-badge">. dev</span>
       </a>
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
         <a href="#home" data-nav>Home</a>
         <a href="#about" data-nav>About Me</a>
         <a href="#projects" data-nav>Projects</a>
@@ -581,17 +606,17 @@
         Contact Me
         <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
       </button>
-      <button type="button" class="nav-burger" id="navBurger" aria-label="Menu">
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi seluler">
       <a href="#home" data-nav>Home</a>
       <a href="#about" data-nav>About Me</a>
       <a href="#projects" data-nav>Projects</a>
       <a href="#skills" data-nav>Skills</a>
       <a href="#contact" data-nav>Contact</a>
-    </div>
+    </nav>
   </header>
 
   <main class="lego-dot-bg">
@@ -1009,28 +1034,63 @@
       if (e.target.matches('[data-close]') || e.target.classList.contains('modal-backdrop')) closeAllModals();
     });
 
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+        setMobileMenuOpen(false);
+      }
+    });
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeAllModals() { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); }
 
-    // --- Mobile menu ---
-    $('#navBurger').addEventListener('click', () => $('#mobileMenu').classList.toggle('open'));
-    document.querySelectorAll('#mobileMenu a').forEach(a =>
-      a.addEventListener('click', () => $('#mobileMenu').classList.remove('open'))
-    );
+    // --- Mobile menu and active navigation ---
+    const navBurger = $('#navBurger');
+    const mobileMenu = $('#mobileMenu');
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navLinks = document.querySelectorAll('#navLinks a, #mobileMenu a');
 
-    // --- Active nav on scroll ---
-    const sections = ['home', 'about', 'projects', 'skills', 'contact'];
-    window.addEventListener('scroll', () => {
-      let current = 'home';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 120) current = id;
+    function setMobileMenuOpen(open) {
+      mobileMenu.classList.toggle('open', open);
+      navBurger.setAttribute('aria-expanded', String(open));
+      navBurger.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+    }
+
+    function setActiveNav(id) {
+      navLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    function updateActiveNav() {
+      let current = sections[0]?.id;
+      const activationLine = $('.nav-inner').getBoundingClientRect().bottom + 48;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > activationLine) break;
+        current = section.id;
       }
-      document.querySelectorAll('#navLinks a').forEach(a =>
-        a.classList.toggle('active', a.getAttribute('href') === '#' + current)
-      );
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1]?.id || current;
+      }
+      if (current) setActiveNav(current);
+    }
+
+    navBurger.addEventListener('click', () => setMobileMenuOpen(!mobileMenu.classList.contains('open')));
+    document.querySelectorAll('a[data-nav]').forEach(link => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href').slice(1);
+        if (sections.some(section => section.id === id)) setActiveNav(id);
+        if (link.closest('#mobileMenu')) setMobileMenuOpen(false);
+      });
+    });
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+      updateActiveNav();
     }, { passive: true });
+    window.addEventListener('hashchange', updateActiveNav);
 
     // --- Counter animation ---
     function animateCounters() {
@@ -1105,6 +1165,7 @@
     observeReveals();
     animateCounters();
     document.getElementById('year').textContent = new Date().getFullYear();
+    updateActiveNav();
   </script>
 </body>
 </html>
