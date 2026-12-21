@@ -490,11 +490,26 @@
     /* ===== FOOTER ===== */
     footer {
       background: var(--on-surface); color: #fff;
-      padding: 40px 0; border-top: 4px solid var(--on-surface);
+      padding: 56px 0 32px; border-top: 4px solid var(--on-surface);
     }
     .footer-inner {
       display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
     }
+    .footer-cta {
+      position: relative; width: 100%; max-width: 860px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 28px; background: var(--brick-yellow); text-align: left;
+    }
+    .footer-cta-copy { min-width: 0; }
+    .footer-cta-eyebrow {
+      font-family: var(--font-display); font-size: 11px; font-weight: 800;
+      letter-spacing: 0.08em; color: var(--primary); text-transform: uppercase;
+    }
+    .footer-cta h2 {
+      margin-top: 4px; font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: -0.02em;
+    }
+    .footer-cta .btn-primary { flex-shrink: 0; }
     .footer-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
     .footer-logo span { color: var(--brick-yellow); }
     .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
@@ -504,6 +519,11 @@
     }
     .footer-links a:hover { border-color: var(--brick-yellow); color: var(--brick-yellow); }
     .footer-copy { font-size: 12px; color: #9ca0a3; }
+    @media (max-width: 560px) {
+      footer { padding-top: 40px; }
+      .footer-cta { flex-direction: column; align-items: stretch; gap: 16px; padding: 24px 20px; }
+      .footer-cta .btn-primary { justify-content: center; }
+    }
 
     /* ===== MODALS ===== */
     .modal-backdrop {
@@ -798,6 +818,17 @@
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="wrap footer-inner">
+      <section class="footer-cta brick-card" aria-label="Start a project">
+        <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
+        <div class="footer-cta-copy">
+          <p class="footer-cta-eyebrow">Got a project in mind?</p>
+          <h2>Let's build it together.</h2>
+        </div>
+        <a href="#contact" class="btn-primary brick-btn" data-nav>
+          Start a conversation
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+      </section>
       <a href="#home" class="footer-logo" data-nav>AFIF NIKO<span>. dev</span></a>
       <div class="footer-links">
         <a href="#home" data-nav>Home</a>
@@ -807,7 +838,7 @@
         <a href="#contact" data-nav>Contact</a>
         <a href="https://github.com/apipniko" target="_blank" rel="noreferrer">GitHub</a>
       </div>
-      <p class="footer-copy">© <span id="year"></span> Afif Niko (@apipniko) — Yogyakarta. Built with ♥ &amp; LEGO bricks.</p>
+      <p class="footer-copy">© <span id="year"></span> Afif Niko (@apipniko) — Yogyakarta.</p>
     </div>
   </footer>
 
