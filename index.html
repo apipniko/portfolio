@@ -243,8 +243,11 @@
     }
     .project:nth-child(4n+1), .project:nth-child(4n) { grid-column: span 7; }
     .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .project img { width: 100%; height: clamp(190px, 23vw, 290px); object-fit: cover; object-position: 50% 0; border-radius: 4px; margin-bottom: 24px; }
     .project h3 { font-size: clamp(1.625rem, 3vw, 2.375rem); font-weight: 700; letter-spacing: -0.02em; }
     .project p { max-width: 48ch; margin-top: 14px; }
+    .project:not(:has(img)) h3 { font-size: clamp(2rem, 4vw, 3.125rem); }
+    .project:not(:has(img)) p { font-size: 1.25rem; margin-top: 20px; }
     .project-tech { margin-top: auto; padding-top: 28px; font-weight: 600; }
     .project-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-bottom: 5px; }
     .project-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
@@ -489,39 +492,65 @@
     document.documentElement.classList.toggle('anim', ANIM);
 
     // Tambah proyek atau keahlian cukup di dua daftar ini.
-    // category: Web | Mobile | Lainnya
+    // category: Web | Mobile | Lainnya. img: file di assets/projects (boleh dikosongkan).
     const PROJECTS = [
       {
-        title: 'Aplikasi Portal',
+        title: 'Portal Akademik',
         category: 'Mobile',
         year: '2026',
-        desc: 'Aplikasi portal mobile lintas-platform berbasis Flutter & Dart dengan navigasi ringan, antarmuka bersih, dan performa responsif.',
-        tech: ['Dart', 'Flutter'],
+        desc: 'Portal belajar SD Muhammadiyah Tamantirto untuk siswa, guru, dan admin: jadwal, materi, tugas, nilai, dan pengumuman.',
+        tech: ['Flutter', 'Dart', 'Supabase'],
+        img: 'portal.webp', crop: 'left top',
+        alt: 'Halaman admin Portal Akademik dengan daftar akun, filter, dan grafik distribusi pengguna',
         url: 'https://github.com/apipniko/aplikasi_portal'
       },
       {
         title: 'Warung Mbak Upik',
         category: 'Web',
         year: '2026',
-        desc: 'Website profil & informasi menu untuk UMKM lokal — daftar menu, profil warung, dan tata letak responsif penuh.',
-        tech: ['HTML', 'CSS', 'JavaScript'],
+        desc: 'Website profil dan menu untuk UMKM lokal, lengkap dengan halaman admin untuk mengatur menu yang tampil.',
+        tech: ['Flask', 'Tailwind CSS', 'JavaScript'],
+        img: 'warung.webp', crop: 'left top',
+        alt: 'Halaman menu Warung Mbak Upik berisi foto, nama, dan harga masakan',
         url: 'https://github.com/apipniko/Warung-Mbak-Upik'
       },
       {
-        title: 'Project APK Mobile',
-        category: 'Web',
+        title: 'RAWAN',
+        category: 'Mobile',
         year: '2026',
-        desc: 'Eksplorasi pengembangan aplikasi mobile berbasis JavaScript — alur interaksi, struktur komponen, dan logika aplikasi.',
-        tech: ['JavaScript', 'Mobile Web'],
+        desc: 'Proyek tim: aplikasi presensi karyawan dengan deteksi wajah dan lokasi, pengajuan cuti, serta laporan untuk HR.',
+        tech: ['Flutter', 'Dart', 'SQLite'],
+        img: 'rawan.webp',
+        alt: 'Tiga layar desain RAWAN: beranda, riwayat presensi, dan pengajuan cuti',
         url: 'https://github.com/apipniko/project_apk_mobile'
       },
       {
-        title: 'Kolaborasi Project RPL',
+        title: 'Rekomendasi Mainan',
         category: 'Lainnya',
         year: '2026',
-        desc: 'Proyek tim Rekayasa Perangkat Lunak berbasis web menggunakan alur kerja Git & GitHub.',
-        tech: ['HTML', 'CSS', 'Git'],
+        desc: 'Proyek tim Rekayasa Perangkat Lunak: toko mainan yang menyarankan produk serupa dengan content-based filtering.',
+        tech: ['Flask', 'MySQL', 'scikit-learn'],
+        img: 'mainan.webp',
+        alt: 'Beranda Toko Mainan Anak dengan kolom pencarian produk',
         url: 'https://github.com/apipniko/kolaborasi_project_rpl'
+      },
+      {
+        title: 'GreenGrowth',
+        category: 'Web',
+        year: '2026',
+        desc: 'Proyek tim: platform lowongan kerja ramah lingkungan, dari artikel dan lamaran sampai laporan untuk admin.',
+        tech: ['Flask', 'MySQL', 'Tailwind CSS'],
+        img: 'greengrowth.webp', crop: 'left top',
+        alt: 'Beranda GreenGrowth dengan judul Green Jobs dan ilustrasi kota hijau',
+        url: 'https://github.com/apipniko/GreenGrowth'
+      },
+      {
+        title: 'KampusAbsen',
+        category: 'Mobile',
+        year: '2026',
+        desc: 'Proyek tim: absensi kuliah dengan verifikasi wajah. Bagian saya antara lain rekap absensi untuk dosen, pembatasan akses per peran, dan pengamanan data wajah.',
+        tech: ['Flutter', 'Laravel', 'FastAPI'],
+        url: 'https://github.com/ibnudzkr16/project'
       }
     ];
     const CATEGORY_COLOR = { Web: 'c-blue', Mobile: 'c-green', Lainnya: 'c-yellow' };
@@ -554,6 +583,7 @@
       const list = PROJECTS.filter(p => filter === 'Semua' || p.category === filter);
       $('#projectsGrid').innerHTML = list.map((p, i) => `
         <a class="project brick drop ${CATEGORY_COLOR[p.category]}" style="--i:${i % 2};--tilt:${i % 2 ? 3 : -3}deg" href="${p.url}" target="_blank" rel="noreferrer">
+          ${p.img ? `<img src="assets/projects/${p.img}" alt="${p.alt}" loading="lazy"${p.crop ? ` style="object-position:${p.crop}"` : ''} />` : ''}
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
           <div class="project-tech">${p.tech.join(', ')}</div>
