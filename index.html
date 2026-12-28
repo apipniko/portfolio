@@ -187,7 +187,9 @@
     }
 
     /* Balok jatuh lalu mengunci, dan teks yang meluncur masuk */
-    .anim .drop, .anim .slide { opacity: 0; }
+    .anim .drop, .anim .slide, .anim .ride { opacity: 0; }
+    .anim .ride.in { animation: ride .9s calc(var(--i, 0) * 110ms) cubic-bezier(.15, .8, .25, 1) backwards; opacity: 1; }
+    @keyframes ride { from { opacity: 0; translate: -70vw 0; } }
     .anim .drop.in { animation: drop .6s calc(var(--i, 0) * 80ms) both; }
     .anim .slide.in { animation: slide .6s cubic-bezier(.2, .9, .3, 1) both; }
     @keyframes drop {
@@ -228,6 +230,8 @@
     .slide.from-right { --from: 48px; --turn: 1.5deg; }
 
     /* ===== PROYEK ===== */
+    #projects { padding-top: clamp(56px, 6vw, 80px); }
+    #projects .sec-head { margin-bottom: 20px; }
     .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 48px; }
     .filters { display: flex; flex-wrap: wrap; gap: 4px; }
     .filters button {
@@ -236,14 +240,36 @@
     .filters button:hover { background: var(--plate); }
     .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
-    .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px 8px; padding-top: var(--stud-h); }
-    .project {
-      grid-column: span 5; display: flex; flex-direction: column; min-height: 300px;
-      padding: clamp(24px, 3vw, 36px); text-decoration: none;
+    .projects {
+      --card: min(660px, 84vw);
+      /* Semua kartu menempati sel yang sama. Posisinya diatur lewat transform di JS. */
+      display: grid; justify-items: center; overflow: hidden; padding-top: 34px; touch-action: pan-y;
     }
-    .project:nth-child(4n+1), .project:nth-child(4n) { grid-column: span 7; }
-    .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .project img { width: 100%; height: clamp(190px, 23vw, 290px); object-fit: cover; object-position: 50% 0; border-radius: 4px; margin-bottom: 24px; }
+    .projects:focus-visible { outline-offset: -3px; }
+    .project {
+      grid-area: 1 / 1; width: var(--card); display: flex; flex-direction: column; transform-origin: 50% 100%;
+      padding: clamp(20px, 3vw, 36px); text-decoration: none; user-select: none; -webkit-user-drag: none; will-change: transform;
+    }
+    .project img { width: 100%; height: clamp(170px, 32svh, 300px); object-fit: cover; object-position: 50% 0; border-radius: 4px; margin-bottom: 24px; pointer-events: none; }
+    @media (hover: hover) { .project { cursor: grab; } .projects.dragging .project { cursor: grabbing; } }
+
+    /* Ban berjalan: tonjolannya ikut bergeser bersama kartu */
+    .belt {
+      height: 44px; background-color: #cfd6e1; background-repeat: repeat-x; background-size: 48px 44px; background-position: var(--belt, 0px) 0;
+      background-image: radial-gradient(circle at 50% 50%, #dfe4ec 11px, transparent 11.8px), radial-gradient(circle at 50% 58%, #aab4c4 12px, transparent 13px);
+      box-shadow: inset 0 5px #b6bfce, inset 0 -5px #b6bfce;
+    }
+    .carousel-nav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; }
+    .carousel-nav button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 4px; background: var(--plate); cursor: pointer; }
+    .carousel-nav button:hover { background: #d3dae5; }
+    .carousel-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    #autoProject .i-play, #autoProject.paused .i-pause { display: none; }
+    #autoProject.paused .i-play { display: block; }
+    .dots { display: flex; }
+    .carousel-nav .dots button { width: 30px; background: none; }
+    .dots span { width: 16px; height: 16px; border-radius: 50%; background: #c6cdd9; transition: scale .2s, background .2s; }
+    .dots [aria-current] span { background: var(--c); scale: 1.35; box-shadow: inset 0 -3px rgb(0 0 0 / .18); }
+
     .project h3 { font-size: clamp(1.625rem, 3vw, 2.375rem); font-weight: 700; letter-spacing: -0.02em; }
     .project p { max-width: 48ch; margin-top: 14px; }
     .project:not(:has(img)) h3 { font-size: clamp(2rem, 4vw, 3.125rem); }
@@ -255,10 +281,6 @@
     .project:hover { translate: 0 -6px; }
     .project:active { translate: 0 0; }
     .project:hover .project-link { text-decoration-thickness: 4px; }
-    @media (max-width: 767px) {
-      .project, .project:nth-child(n) { grid-column: 1 / -1; min-height: 0; }
-    }
-
     /* ===== TENTANG ===== */
     .about { position: relative; background: var(--plate); }
     .car {
@@ -389,7 +411,13 @@
           <h2>Proyek yang sudah dibangun</h2>
           <div class="filters" id="projectFilters" role="group" aria-label="Saring proyek"></div>
         </div>
-        <div class="projects" id="projectsGrid"></div>
+      </div>
+      <div class="projects" id="projectsGrid" role="group" aria-label="Daftar proyek, geser ke samping" tabindex="0"></div>
+      <div class="belt" id="belt" aria-hidden="true"></div>
+      <div class="wrap carousel-nav">
+        <div class="dots" id="projectDots"></div>
+        <button type="button" id="nextProject" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" id="autoProject" aria-label="Jeda gerakan otomatis" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
       </div>
     </section>
 
@@ -570,25 +598,33 @@
     const io = new IntersectionObserver((entries) => entries.forEach(en => {
       if (!en.isIntersecting) return;
       io.unobserve(en.target);
-      (en.target.id === 'skillsWall' ? en.target.querySelectorAll('.drop') : [en.target]).forEach(el => el.classList.add('in'));
+      (en.target.id === 'skillsWall' || en.target.id === 'projectsGrid' ? en.target.querySelectorAll('.drop, .ride') : [en.target]).forEach(el => el.classList.add('in'));
     }), { threshold: 0.15 });
     function observeReveals() {
       if (!ANIM) return;
-      document.querySelectorAll('.slide:not(.in), .drop:not(.in):not(.wall .drop), #skillsWall').forEach(el => io.observe(el));
+      document.querySelectorAll('.slide:not(.in), .drop:not(.in):not(.wall .drop), #skillsWall, #projectsGrid').forEach(el => io.observe(el));
     }
 
     // --- Proyek ---
     let filter = 'Semua';
     function renderProjects() {
       const list = PROJECTS.filter(p => filter === 'Semua' || p.category === filter);
-      $('#projectsGrid').innerHTML = list.map((p, i) => `
-        <a class="project brick drop ${CATEGORY_COLOR[p.category]}" style="--i:${i % 2};--tilt:${i % 2 ? 3 : -3}deg" href="${p.url}" target="_blank" rel="noreferrer">
+      const grid = $('#projectsGrid');
+      grid.innerHTML = list.map((p, i) => `
+        <a class="project brick ride ${CATEGORY_COLOR[p.category]}" style="--i:${i}" draggable="false" href="${p.url}" target="_blank" rel="noreferrer">
           ${p.img ? `<img src="assets/projects/${p.img}" alt="${p.alt}" loading="lazy"${p.crop ? ` style="object-position:${p.crop}"` : ''} />` : ''}
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
           <div class="project-tech">${p.tech.join(', ')}</div>
           <div class="project-foot"><span>${p.category}, ${p.year}</span><span class="project-link">Lihat di GitHub</span></div>
         </a>`).join('');
+      $('#projectDots').innerHTML = list.map((p, i) =>
+        `<button type="button" class="${CATEGORY_COLOR[p.category]}" data-go="${i}" aria-label="${p.title}"><span></span></button>`).join('');
+      // Daftar pendek digandakan supaya deretannya tetap penuh saat berputar
+      const room = innerWidth + grid.firstElementChild.offsetWidth * 1.3;
+      if (list.length > 1) for (let n = list.length; n * grid.firstElementChild.offsetWidth < room; n += list.length) {
+        [...grid.children].slice(0, list.length).forEach(c => { const x = c.cloneNode(true); x.tabIndex = -1; x.setAttribute('aria-hidden', 'true'); grid.append(x); });
+      }
       observeReveals();
     }
     $('#projectFilters').innerHTML = ['Semua', ...Object.keys(CATEGORY_COLOR)].map(c =>
@@ -599,6 +635,7 @@
       filter = btn.textContent;
       document.querySelectorAll('#projectFilters button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       renderProjects();
+      rail.reset();
     });
 
     // --- Keahlian ---
@@ -667,7 +704,6 @@
       }
     });
 
-    renderProjects();
     updateActiveNav();
 
     // --- Tombol ke atas dan mobil yang melaju mengikuti scroll ---
@@ -693,6 +729,118 @@
     });
     onScroll();
 
+    // --- Deretan proyek: selalu berjalan dari kiri ke kanan, tidak pernah berbalik ---
+    // pos hanya bertambah, dan proyek berikutnya selalu datang dari kiri.
+    const rail = (() => {
+      const SPEED = 62;                              // piksel per detik
+      const track = $('#projectsGrid'), belt = $('#belt'), auto = $('#autoProject');
+      let cards = [], count = 0, step = 1, total = 1, pos = 0, vel = 0, goal = null, index = -1;
+      let playing = ANIM, visible = false, hold = 0, drag = null, raf = 0, last = 0;
+      const mod = (a, n) => ((a % n) + n) % n;
+      const rest = (ms) => { hold = Math.max(hold, performance.now() + ms); wake(); };
+
+      function size() {
+        cards = [...track.children]; count = document.querySelectorAll('#projectDots button').length;
+        const w = cards[0].offsetWidth;
+        step = w + Math.min(24, w * .035); total = step * cards.length;
+      }
+      function paint() {
+        const single = cards.length === 1; if (single) pos = 0;
+        belt.style.setProperty('--belt', mod(pos, 48) + 'px');
+        cards.forEach((c, i) => {
+          const x = single ? 0 : mod(pos - i * step + total / 2, total) - total / 2, d = x / step, k = Math.max(-1.25, Math.min(1.25, d));
+          c.style.visibility = Math.abs(x) > innerWidth / 2 + step ? 'hidden' : '';
+          c.style.transform = ANIM ? `translate3d(${x - k * step * .04}px,0,0) perspective(1300px) rotateY(${-k * 22}deg) scale(${1 - Math.min(1, Math.abs(k)) * .09})` : `translateX(${x}px)`;
+        });
+        const now = mod(Math.round(pos / step), cards.length) % count;
+        if (now !== index) {
+          index = now;
+          document.querySelectorAll('#projectDots button').forEach((b, i) => i === index ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+        }
+      }
+      function frame(t) {
+        const dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t;
+        const still = !playing || !!track.querySelector(':focus-visible') || cards.length === 1;
+        const want = still ? 0 : t < hold ? SPEED * .3 : SPEED;   // melambat saat kursor di atas kartu, tapi tetap jalan
+        if (drag) { /* posisi diatur oleh kursor */ }
+        else if (goal !== null) {
+          const gap = goal - pos;
+          const move = gap * (1 - Math.exp(-dt * 5));
+          // Serahkan ke kecepatan biasa sebelum berhenti, jadi tidak ada jeda
+          if (gap < 3 || (!still && move / dt < want)) { goal = null; vel = Math.min(want, move / dt); }
+          pos += move;
+        } else {
+          // Kecepatan berubah bertahap, jadi tidak pernah menyentak.
+          vel += (want - vel) * (1 - Math.exp(-dt * (Math.abs(vel) > SPEED * 1.5 ? 3 : 2)));
+          if (still && Math.abs(vel) < .5) vel = 0;
+          pos += vel * dt;
+        }
+        paint();
+        const busy = drag || goal !== null || vel !== 0 || (playing && cards.length > 1);
+        raf = visible && busy ? requestAnimationFrame(frame) : 0; if (!raf) last = 0;
+      }
+      function wake() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+      function go(slot) {
+        goal = slot * step;
+        if (!ANIM) { pos = goal; goal = null; paint(); }
+        rest(5000);
+      }
+      const near = () => Math.round((goal ?? pos) / step);
+      // Proyek i selalu didatangi dengan maju, bukan mundur
+      const show = (i) => { const from = Math.floor((goal ?? pos) / step + .5); go(from + (mod(i - from, count) || (goal === null ? 0 : count))); };
+
+      $('#nextProject').addEventListener('click', () => go(near() + 1));
+      $('#projectDots').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) show(Number(b.dataset.go)); });
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(near() + 1); }
+      });
+      track.addEventListener('focusin', (e) => { const i = cards.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { track.scrollLeft = 0; show(i % count); } });
+      track.addEventListener('scroll', () => { track.scrollLeft = 0; });
+
+      // Tarik dengan mouse atau jari, lalu meluncur mengikuti tenaganya
+      let blockClick = false;
+      track.addEventListener('dragstart', (e) => e.preventDefault());
+      track.addEventListener('pointerdown', (e) => {
+        if (e.button || cards.length === 1) return;
+        blockClick = false; drag = { id: e.pointerId, x: e.clientX, from: pos, moved: false, last: e.clientX, t: e.timeStamp, v: 0 }; goal = null; wake();
+      });
+      addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        if (!drag.moved && Math.abs(dx) < 6) return;
+        if (!drag.moved) { drag.moved = true; track.classList.add('dragging'); }
+        const ms = Math.max(1, e.timeStamp - drag.t);
+        drag.v = .65 * drag.v + .35 * (e.clientX - drag.last) / ms * 1000; drag.last = e.clientX; drag.t = e.timeStamp;
+        pos = drag.from + dx; if (!ANIM) paint();
+      });
+      const drop = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const { moved, v, t } = drag; drag = null; track.classList.remove('dragging');
+        if (!moved) return;
+        blockClick = true; vel = ANIM && e.timeStamp - t < 90 ? Math.max(0, Math.min(2600, v)) : 0;   // tarikan ke kiri tidak diteruskan
+        rest(1400);
+      };
+      addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+      track.addEventListener('click', (e) => { if (blockClick) { blockClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
+      track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); goal = null; pos -= e.deltaX; paint(); rest(1500); } }, { passive: false });
+      // Melambat sebentar saat kursor bergerak di atas kartu supaya mudah dibaca dan diklik
+      track.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !drag && e.target.closest('.project')) rest(2200); }, { passive: true });
+
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; last = 0; } }, { threshold: 0 }).observe(track);
+      let w = innerWidth;
+      addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; const at = pos / step; size(); pos = at * step; goal = null; paint(); }, { passive: true });
+      auto.hidden = !ANIM;
+      auto.addEventListener('click', () => {
+        playing = !playing; hold = 0;
+        auto.classList.toggle('paused', !playing);
+        auto.setAttribute('aria-label', playing ? 'Jeda gerakan otomatis' : 'Putar gerakan otomatis');
+        wake();
+      });
+      return { reset() { pos = 0; vel = 0; goal = null; index = -1; size(); paint(); rest(1300); } };
+    })();
+    renderProjects();
+    rail.reset();
+
     // --- Kartu proyek miring mengikuti kursor ---
     if (ANIM && matchMedia('(hover: hover)').matches) {
       const grid = $('#projectsGrid');
@@ -700,9 +848,8 @@
       grid.addEventListener('pointermove', (e) => {
         const card = e.target.closest('.project');
         grid.querySelectorAll('.tilting').forEach(c => c !== card && level(c));
-        if (!card) return;
-        const r = grid.getBoundingClientRect();
-        const w = card.offsetWidth, h = card.offsetHeight, x = Math.min(1, Math.max(0, (e.clientX - r.left - card.offsetLeft) / w)), y = Math.min(1, Math.max(0, (e.clientY - r.top - card.offsetTop) / h));
+        if (!card || grid.classList.contains('dragging')) return;
+        const r = card.getBoundingClientRect(), w = r.width, h = r.height, x = Math.min(1, Math.max(0, (e.clientX - r.left) / w)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / h));
         const rx = (.5 - y) * 11, ry = (x - .5) * 11, a = Math.hypot(rx, ry);
         card.classList.add('tilting');
         card.style.rotate = a > .1 ? `${rx / a} ${ry / a} 0 ${a}deg` : '';
