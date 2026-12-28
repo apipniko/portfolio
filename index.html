@@ -5,902 +5,446 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Afif Niko (Nickss) | Portfolio</title>
   <meta name="description" content="Portfolio Afif Niko (Nickss) — Full Stack Developer mahasiswa Universitas Teknologi Yogyakarta. Web development, Flutter, dan UI/UX." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#ffcf1a" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preload" href="assets/rubik.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face {
+      font-family: 'Rubik'; src: url('assets/rubik.woff2') format('woff2');
+      font-weight: 300 900; font-display: swap;
+    }
+
     :root {
-      --primary: #af101a;
-      --brick-blue: #0055a4;
-      --brick-yellow: #ffd700;
-      --brick-green: #00852B;
-      --on-surface: #1a1c1c;
-      --on-surface-variant: #5c5f62;
-      --surface: #f9f9f9;
-      --surface-container: #eeeeee;
-      --surface-container-high: #e8e8e8;
-      --surface-container-low: #f3f3f3;
-      --font-display: 'Plus Jakarta Sans', sans-serif;
-      --font-body: 'Work Sans', sans-serif;
-      --pop: cubic-bezier(.34, 1.56, .64, 1);
+      --yellow: #ffcf1a;
+      --blue: #0a3dcb;   /* diambil dari hoodie di avatar */
+      --red: #cf1f28;
+      --green: #0b7a38;
+      --ink: #1b2233;
+      --muted: #535c70;
+      --plate: #e6eaf0;
+      --paper: #ffffff;
+
+      --stud-w: 48px;
+      --stud-h: 10px;
+      --gutter: clamp(20px, 5vw, 64px);
+      --section: clamp(72px, 10vw, 128px);
+      --nav-h: 72px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 112px; font-size: 16px; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
     body {
-      font-family: var(--font-body);
-      color: var(--on-surface);
-      background: var(--surface);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: 'Rubik', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6;
+      color: var(--ink); background: var(--paper);
     }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-    img { display: block; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; user-select: none; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-    .lego-dot-bg {
-      background-color: #fbf9f8;
-      background-image: radial-gradient(circle, rgba(26, 28, 28, 0.14) 2.5px, transparent 3px);
-      background-size: 24px 24px;
-    }
+    /* Lebar konten. Padding vertikal diatur di section, bukan di sini. */
+    .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: var(--section); }
 
-    .brick-card {
-      background: #fff;
-      border: 4px solid var(--on-surface);
-      box-shadow: 6px 6px var(--on-surface);
-    }
-    .brick-shadow { box-shadow: 4px 4px var(--on-surface); }
+    h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+    h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.025em; }
 
-    .brick-btn {
-      will-change: transform;
-      border: 4px solid var(--on-surface);
-      transition: transform 0.22s var(--pop), box-shadow 0.2s, background-color 0.2s;
-      box-shadow: 4px 4px var(--on-surface);
+    /* ===== BRICK: satu komponen untuk semua balok ===== */
+    .brick {
+      --c: var(--paper);
+      position: relative; background: var(--c); border-radius: 4px;
+      box-shadow: inset 0 -5px rgb(0 0 0 / .16), inset 0 2px rgb(255 255 255 / .28);
     }
-    .brick-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px var(--on-surface); }
-    .brick-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px var(--on-surface); }
+    .brick::before {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--stud-h);
+      background: linear-gradient(rgb(255 255 255 / .28) 2px, transparent 2px) var(--c);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 10' preserveAspectRatio='none'%3E%3Cpath d='M11 10V2.5Q11 0 13.5 0h21Q37 0 37 2.5V10z'/%3E%3C/svg%3E") 0 0 / var(--stud-w) 100% round no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 10' preserveAspectRatio='none'%3E%3Cpath d='M11 10V2.5Q11 0 13.5 0h21Q37 0 37 2.5V10z'/%3E%3C/svg%3E") 0 0 / var(--stud-w) 100% round no-repeat;
+    }
+    .c-blue  { --c: var(--blue);  color: #fff; }
+    .c-red   { --c: var(--red);   color: #fff; }
+    .c-green { --c: var(--green); color: #fff; }
+    .c-yellow { --c: var(--yellow); }
+    .c-ink { --c: var(--ink); color: #fff; }
 
-    /* Stud dots (LEGO bumps) row on top of buttons/cards */
-    .studs {
-      position: absolute; top: -10px; left: 0; width: 100%;
-      display: flex; justify-content: space-around; padding: 0 12px;
-      pointer-events: none;
-    }
-    .stud {
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--brick-yellow); border: 2px solid var(--on-surface);
-      box-shadow: 1px 1px 0 var(--on-surface);
-      position: relative;
-    }
-    .stud::after {
-      content: ''; position: absolute; inset: 2px; border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.3); background: rgba(255, 255, 255, 0.4);
+    /* Baseplate: tonjolan dilihat dari atas */
+    .plate {
+      background-image:
+        radial-gradient(circle at 50% 50%, var(--plate-top) 13px, transparent 13.8px),
+        radial-gradient(circle at 50% 56%, var(--plate-shade) 14px, transparent 15px);
+      background-size: 48px 48px; background-position: center top;
     }
 
-    .wrap { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 24px; }
-    @media (min-width: 768px) { .wrap { padding: 0 48px; } }
-    @media (min-width: 1024px) { .wrap { padding: 0 64px; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 10px 24px 14px; border: 0; border-radius: 4px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      background: var(--c); box-shadow: inset 0 -5px rgb(0 0 0 / .2);
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn:active { box-shadow: inset 0 -1px rgb(0 0 0 / .2); transform: translateY(3px); }
+    .btn:disabled { opacity: .6; cursor: progress; }
 
     /* ===== NAV ===== */
-    .nav {
-      position: fixed; top: 0; width: 100%; z-index: 50;
-      background: var(--surface); border-bottom: 4px solid var(--on-surface);
-    }
-    .nav-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      width: 100%; max-width: 1600px; margin: 0 auto; padding: 14px 24px;
-    }
-    @media (min-width: 768px) { .nav-inner { padding: 14px 48px; } }
-    @media (min-width: 1024px) { .nav-inner { padding: 14px 64px; } }
-    .logo {
-      font-family: var(--font-display); font-size: 1.5rem; font-weight: 800;
-      letter-spacing: -0.03em; color: var(--primary);
-      display: inline-flex; align-items: flex-start; gap: 4px; user-select: none;
-    }
-    .logo-badge {
-      position: relative; top: -8px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase; line-height: 1;
-      padding: 3px 6px; background: var(--brick-yellow); color: var(--on-surface);
-      border: 2px solid var(--on-surface); box-shadow: 2px 2px 0 var(--on-surface);
-      transition: transform 0.2s;
-    }
-    .logo:hover .logo-badge { transform: scale(1.1) rotate(-6deg); }
-    .nav-links { display: none; gap: 12px; }
-    @media (min-width: 1024px) { .nav-links { display: flex; } }
+    .nav { position: sticky; top: 0; z-index: 50; background: var(--paper); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--nav-h); }
+    .logo { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; gap: 4px; }
     .nav-links a {
-      font-family: var(--font-display); font-size: 12px; font-weight: 700;
-      letter-spacing: 0.02em; padding: 8px 16px;
-      border: 4px solid transparent; color: var(--on-surface-variant);
-      transition: all 0.2s;
+      display: flex; align-items: center; min-height: 44px; padding: 0 16px;
+      font-weight: 500; text-decoration: none; border-radius: 4px;
     }
-    .nav-links a:hover { color: var(--primary); }
-    .nav-links a.active {
-      background: var(--brick-yellow); border-color: var(--on-surface);
-      box-shadow: 4px 4px var(--on-surface); color: var(--on-surface);
-    }
-    .nav-cta { display: none; }
-    @media (min-width: 768px) { .nav-cta { display: inline-flex; } }
+    .nav-links a:hover { background: var(--plate); }
+    .nav-links a.active { background: var(--yellow); }
     .nav-burger {
-      display: inline-flex; flex-direction: column; gap: 5px; padding: 10px;
-      min-width: 46px; min-height: 46px; align-items: center; justify-content: center;
-      border: 3px solid var(--on-surface); background: #fff; box-shadow: 3px 3px var(--on-surface);
+      display: none; width: 48px; height: 48px; border: 0; border-radius: 4px; background: var(--plate); cursor: pointer;
     }
-    @media (min-width: 1024px) { .nav-burger { display: none; } }
-    .nav-burger span { width: 20px; height: 3px; background: var(--on-surface); }
-    .mobile-menu {
-      display: none; flex-direction: column; gap: 8px;
-      padding: 16px 24px; border-bottom: 4px solid var(--on-surface); background: var(--surface);
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      font-family: var(--font-display); font-size: 13px; font-weight: 700;
-      display: flex; align-items: center; min-height: 46px;
-      padding: 10px 14px; border: 3px solid var(--on-surface); background: #fff;
-      box-shadow: 3px 3px var(--on-surface);
-    }
-    .mobile-menu a.active { background: var(--brick-yellow); }
-    @media (min-width: 1024px) { .mobile-menu.open { display: none; } }
-    @media (max-width: 480px) {
-      .nav-inner { padding: 10px 16px; }
-      .logo { font-size: 1.3rem; }
-      .mobile-menu { padding: 12px 16px; }
+    .nav-burger span { display: block; width: 20px; height: 3px; margin: 4px auto; border-radius: 1px; background: var(--ink); }
+
+    @media (max-width: 767px) {
+      :root { --nav-h: 64px; }
+      .nav-burger { display: block; }
+      .nav-links {
+        display: none; position: absolute; inset: 100% 0 auto; flex-direction: column;
+        padding: 8px var(--gutter) 20px; background: var(--paper); box-shadow: 0 12px 20px rgb(27 34 51 / .15);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { min-height: 48px; }
     }
 
     /* ===== HERO ===== */
-    .hero { padding: 130px 0 40px; }
+    .hero { --plate-top: #ffd53a; --plate-shade: #eebb00; position: relative; }
+    .stage { position: relative; overflow: hidden; background-color: var(--yellow); }
+    #buildCanvas, .build-hint { display: none; }
     .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 32px;
+      min-height: min(calc(100svh - var(--nav-h) - 128px), 720px);
     }
-    @media (min-width: 768px) { .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-    .hero-grid > * { min-width: 0; }
-    .hero-status {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 16px; background: var(--brick-yellow);
-      border: 4px solid var(--on-surface); box-shadow: 4px 4px var(--on-surface);
-      font-family: var(--font-display); font-size: 12px; font-weight: 700; width: fit-content;
-    }
-    .hero-status .dot {
-      width: 12px; height: 12px; border-radius: 50%; background: var(--primary);
-      border: 2px solid var(--on-surface); animation: pulseDot 2s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
+    .hero-copy { align-self: center; padding-block: 56px; }
     .hero h1 {
-      font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
-      font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; letter-spacing: -0.02em;
+      font-size: clamp(3.5rem, min(11.5vw, 20svh), 10rem); font-weight: 900; line-height: .86; letter-spacing: -0.045em;
+      margin-left: -0.04em;
     }
-    .hero h1 span { color: var(--primary); }
-    .hero-desc-card { padding: 24px; max-width: 576px; }
-    .hero-desc-card p { font-size: 18px; }
-    .hero-roles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .hero-role {
-      display: inline-block; padding: 6px 12px;
-      background: var(--surface-container); border: 2px solid var(--on-surface);
-      font-family: var(--font-display); font-size: 11px; font-weight: 700;
-      cursor: default; user-select: none; transition: transform 0.2s var(--pop);
-    }
-    .hero-role:hover { transform: scale(1.05) rotate(-1deg); }
-    .hero-role:nth-child(2n) { background: var(--brick-yellow); }
-    .hero-role:nth-child(3n) { background: #cfe3f4; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
-
-    .btn-primary {
-      position: relative; display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; background: var(--primary); color: #fff;
-      font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .btn-secondary {
-      position: relative; display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px; background: #fff; color: var(--on-surface);
-      font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .btn-secondary:hover { background: var(--surface-container); }
-
-    /* Hero photo frame with LEGO studs */
-    .hero-photo { position: relative; }
-    @media (max-width: 767px) { .hero-photo { max-width: 380px; margin: 0 auto; } }
-    .hero-frame {
-      position: relative; width: 100%; aspect-ratio: 1;
-      border: 4px solid var(--on-surface); box-shadow: 6px 6px var(--on-surface);
-      background: var(--brick-blue); animation: floatHero 5s ease-in-out infinite;
-    }
-    @media (min-width: 768px) { .hero-frame { aspect-ratio: 3/4; } }
-    @keyframes floatHero {
-      0%, 100% { transform: translateY(0) rotate(-0.5deg); }
-      50% { transform: translateY(-12px) rotate(0.5deg); }
-    }
-    .hero-frame img {
-      width: 100%; height: 100%; object-fit: cover; object-position: top center;
-    }
-    .frame-studs-top, .frame-studs-bottom {
-      position: absolute; left: 0; width: 100%; display: flex; justify-content: space-between;
-      padding: 0 12px; z-index: 20; pointer-events: none;
-    }
-    .frame-studs-top { top: -14px; }
-    .frame-studs-bottom { bottom: -14px; }
-    .frame-studs-top .stud { background: var(--brick-yellow); }
-    .frame-studs-bottom .stud { background: var(--primary); }
-    .corner-stud {
-      position: absolute; width: 32px; height: 32px; z-index: 10;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 1px 1px 0 var(--on-surface);
-    }
-    .corner-stud span {
-      width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--on-surface);
-      background: inherit;
-    }
-    .corner-stud.tl { top: 0; left: 0; background: var(--brick-yellow); border-right: 3px solid var(--on-surface); border-bottom: 3px solid var(--on-surface); }
-    .corner-stud.tr { top: 0; right: 0; background: var(--primary); border-left: 3px solid var(--on-surface); border-bottom: 3px solid var(--on-surface); }
-    .corner-stud.bl { bottom: 0; left: 0; background: var(--brick-green); border-right: 3px solid var(--on-surface); border-top: 3px solid var(--on-surface); }
-    .corner-stud.br { bottom: 0; right: 0; background: var(--brick-blue); border-left: 3px solid var(--on-surface); border-top: 3px solid var(--on-surface); }
-
-    .hero-tag {
-      position: absolute; top: 24px; right: -8px; z-index: 30;
-      background: var(--brick-yellow); padding: 8px 16px;
-      border: 4px solid var(--on-surface); box-shadow: 4px 4px var(--on-surface);
-      font-family: var(--font-display); font-size: 12px; font-weight: 800;
-      text-transform: uppercase; transform: rotate(4deg);
-      animation: wobble 3s ease-in-out infinite;
-    }
-    @keyframes wobble {
-      0%, 100% { transform: rotate(4deg); }
-      50% { transform: rotate(1deg) translateY(-3px); }
+    .hero-lead { max-width: 34ch; margin-top: 32px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-photo { position: relative; min-height: 380px; }
+    .hero-photo img {
+      position: absolute; inset: auto 0 0; width: 100%; height: auto;
+      aspect-ratio: 2 / 3; max-height: calc(100% - 24px);
+      object-fit: cover; object-position: 50% 0;
     }
 
-    /* ===== STATS ===== */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    .course { position: relative; display: grid; grid-template-columns: 5fr 4fr 6fr; }
+    .course .brick {
+      display: flex; align-items: center; gap: 14px; min-height: 128px;
+      padding: 20px clamp(16px, 3vw, 40px) 24px; line-height: 1.25; font-weight: 500;
     }
-    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
-    .stat-card {
-      padding: 20px; text-align: center; transition: transform 0.25s var(--pop);
-    }
-    .stat-card:hover { transform: translateY(-6px) rotate(-1deg); }
-    .stat-card:nth-child(2n) { background: var(--brick-yellow); }
-    .stat-card:nth-child(3n) { background: #cfe3f4; }
-    .stat-value {
-      font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 800; line-height: 1;
-    }
-    .stat-label {
-      font-family: var(--font-display); font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant);
-      margin-top: 6px;
+    .course .brick:first-child { padding-left: max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter))); }
+    .course strong { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+
+    @media (max-width: 767px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .hero-copy { padding-block: 40px 0; }
+      .anim .hero-grid { grid-template-rows: auto 1fr; }
+      .anim .hero-copy { padding-block: 24px 0; }
+      .hero h1 { font-size: clamp(3.5rem, min(25vw, 12svh), 9rem); }
+      .hero-lead { margin-top: 24px; }
+      .hero-actions { margin-top: 24px; }
+      .hero-photo { height: min(100vw, 460px); }
+      .anim .hero-photo { height: auto; }
+      .course { grid-template-columns: repeat(3, minmax(0, 1fr)); --stud-w: 32px; }
+      .course .brick, .course .brick:first-child {
+        flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px;
+        min-height: 0; padding: 16px 12px 20px; font-size: .9375rem;
+      }
+      .course .brick:first-child { padding-left: var(--gutter); }
     }
 
-    /* ===== SECTION HEADERS ===== */
-    .sec-pad { padding: 0 0 128px; }
-    .sec-head {
-      display: flex; flex-direction: column; justify-content: space-between;
-      align-items: flex-start; gap: 16px;
-      border-bottom: 4px solid var(--on-surface); padding-bottom: 16px; margin-bottom: 32px;
+    /* Adegan hero: aktif lewat JS (html.anim), jadi tanpa JS halaman tetap utuh */
+    .anim .hero::after { content: ''; display: block; height: 220svh; } /* panjang adegan */
+    .anim .stage {
+      position: sticky; top: var(--nav-h);
+      display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h));
     }
-    @media (min-width: 768px) { .sec-head { flex-direction: row; align-items: flex-end; } }
-    .sec-eyebrow {
-      font-family: var(--font-display); font-size: 12px; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 8px;
+    @media (max-height: 760px) {
+      .anim .hero-lead, .anim .hero-actions { margin-top: 20px; }
+      .anim .course .brick { min-height: 92px; }
     }
-    .sec-title {
-      font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
-      font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -0.02em;
-    }
-    .sec-title .alt { color: var(--brick-blue); }
-    .sec-title .alt-red { color: var(--primary); }
-
-    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-tab {
-      padding: 8px 16px; border: 4px solid var(--on-surface); background: #fff;
-      font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase;
-      transition: all 0.2s; color: var(--on-surface);
-    }
-    .filter-tab:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 4px 4px var(--on-surface); }
-    .filter-tab:active { transform: translateY(1px); box-shadow: none; }
-    .filter-tab.active { background: var(--brick-yellow); box-shadow: 4px 4px var(--on-surface); }
-
-    /* ===== PROJECTS ===== */
-    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
-    @media (min-width: 768px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
-    .project-card {
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.25s var(--pop);
-    }
-    .project-card:hover { transform: translateY(-6px) rotate(-0.5deg); }
-    .project-cat {
-      display: inline-flex; align-items: center; padding: 4px 12px;
-      border: 2px solid var(--on-surface);
-      font-family: var(--font-display); font-size: 10px; font-weight: 700; text-transform: uppercase;
-    }
-    .cat-web { background: var(--brick-blue); color: #fff; }
-    .cat-mobile { background: var(--brick-green); color: #fff; }
-    .cat-uiux { background: var(--brick-yellow); color: var(--on-surface); }
-    .cat-other { background: var(--surface-container-high); color: var(--on-surface); }
-    .project-year {
-      padding: 2px 8px;
-      background: #fff; border: 2px solid var(--on-surface);
-      font-family: var(--font-display); font-size: 10px; font-weight: 700; text-transform: uppercase;
-    }
-    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .project-body { padding: 24px; background: #fff; }
-    .project-body h3 {
-      font-family: var(--font-display); font-size: 1rem; font-weight: 800;
-      text-transform: uppercase; margin-bottom: 8px; cursor: pointer; transition: color 0.2s;
-    }
-    .project-body h3:hover { color: var(--primary); }
-    .project-body p { font-size: 13px; color: var(--on-surface-variant); margin-bottom: 16px; }
-    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
-    .project-tech span {
-      padding: 2px 8px; background: var(--surface-container); border: 1px solid var(--on-surface);
-      font-family: var(--font-display); font-size: 10px; font-weight: 700;
-    }
-    .project-foot {
-      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
-      border-top: 2px solid var(--surface-container);
-    }
-    .case-link {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-family: var(--font-display); font-size: 12px; font-weight: 700;
-      color: var(--primary); cursor: pointer;
-    }
-    .case-link:hover { text-decoration: underline; }
-    .project-links { display: flex; gap: 8px; }
-    .project-links a { color: var(--on-surface); transition: color 0.2s; display: inline-flex; }
-    .project-links a:hover { color: var(--primary); }
-
-    .view-more-wrap { display: flex; justify-content: center; margin-top: 40px; }
-
-    /* ===== ABOUT ===== */
-    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
-    .about-grid > * { min-width: 0; }
-    @media (min-width: 1024px) { .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-    .about-card { position: relative; padding: 32px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    .about-card .float-studs { position: absolute; top: -12px; left: 16px; display: flex; gap: 16px; }
-    .about-card .float-studs .stud { width: 16px; height: 16px; background: #fff; }
-    .about-card h3 {
-      font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
-      text-transform: uppercase; color: var(--primary); margin-bottom: 12px;
-    }
-    .about-card p { margin-bottom: 16px; }
-    .about-loc {
-      margin-top: auto; padding-top: 16px; border-top: 2px solid var(--on-surface);
-      display: flex; align-items: center; gap: 8px;
-      font-family: var(--font-display); font-size: 12px; font-weight: 700;
-      color: var(--on-surface-variant); text-transform: uppercase;
-    }
-    .about-loc .material-symbols-outlined { color: var(--primary); font-size: 18px; }
-
-    .about-right { display: flex; flex-direction: column; gap: 24px; }
-    .edu-label {
-      display: inline-flex; align-items: center; width: fit-content;
-      font-family: var(--font-display); font-size: 1rem; font-weight: 800; text-transform: uppercase;
-      padding: 8px 16px; background: var(--surface-container-high);
-      border: 4px solid var(--on-surface);
-    }
-    .edu-list { display: flex; flex-direction: column; gap: 16px; }
-    .edu-card {
-      position: relative; padding: 24px; display: flex; gap: 16px; align-items: flex-start;
-      background: #fff;
-    }
-    .edu-logo {
-      width: 64px; height: 64px; flex-shrink: 0; border: 3px solid var(--on-surface);
-      border-radius: 12px; background: #fff; box-shadow: 3px 3px var(--on-surface);
-      display: flex; align-items: center; justify-content: center; padding: 8px;
-      font-size: 28px;
-    }
-    .edu-card h4 {
-      font-family: var(--font-display); font-size: 16px; font-weight: 700;
-      text-transform: uppercase; line-height: 1.4; margin-bottom: 4px;
-    }
-    .edu-period {
-      display: inline-block; margin-top: 6px; padding: 4px 8px;
-      background: var(--brick-yellow); border: 2px solid var(--on-surface);
-      font-family: var(--font-display); font-size: 10px; font-weight: 700;
+    .anim .hero-grid { flex: 1; min-height: 0; }
+    .anim .hero-copy { position: relative; z-index: 2; padding-block: 28px; }
+    .anim .hero-photo { min-height: 200px; }
+    .anim .hero-photo img { visibility: hidden; }
+    .anim #buildCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .anim .course { z-index: 1; }
+    .anim .course .brick, .anim .hero-copy > * { will-change: transform; }
+    .anim .build-hint {
+      display: block; position: absolute; z-index: 3; left: 50%; top: 22%; translate: -50% 0; white-space: nowrap;
+      font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
     }
 
-    /* ===== SKILLS ===== */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
-    @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 1024px) { .skills-grid { grid-template-columns: repeat(4, 1fr); } }
-    .skill-card {
-      background: #fff; border: 3px solid var(--on-surface); border-radius: 16px;
-      padding: 14px; display: flex; align-items: center; gap: 14px;
-      box-shadow: 4px 4px var(--on-surface); transition: transform 0.25s var(--pop);
+    /* Balok jatuh lalu mengunci, dan teks yang meluncur masuk */
+    .anim .drop, .anim .slide { opacity: 0; }
+    .anim .drop.in { animation: drop .6s calc(var(--i, 0) * 80ms) both; }
+    .anim .slide.in { animation: slide .6s cubic-bezier(.2, .9, .3, 1) both; }
+    @keyframes drop {
+      0% { opacity: 0; transform: translateY(-160px) rotate(var(--tilt, -3deg)); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+      25% { opacity: 1; }
+      62% { transform: none; animation-timing-function: ease-out; }
+      78% { transform: translateY(-9px); animation-timing-function: ease-in; }
+      100% { opacity: 1; transform: none; }
     }
-    .skill-card:hover { transform: translateY(-4px); }
-    .skill-icon {
-      width: 56px; height: 56px; flex-shrink: 0; border: 2px solid var(--on-surface);
-      border-radius: 12px; background: #f3f4f6; display: flex; align-items: center; justify-content: center;
-      padding: 10px; transition: background 0.3s;
-    }
-    .skill-card:hover .skill-icon { background: var(--surface); }
-    .skill-icon img { width: 100%; height: 100%; object-fit: contain; }
-    .skill-card h4 {
-      font-family: var(--font-display); font-size: 13px; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.02em;
-    }
-    .skill-cat {
-      display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 4px;
-      background: var(--brick-yellow); border: 1px solid var(--on-surface);
-      font-family: var(--font-display); font-size: 10px; font-weight: 700;
-    }
-
-    /* ===== EXPERIENCE ===== */
-    .exp-list { display: flex; flex-direction: column; gap: 16px; }
-    .exp-card { position: relative; padding: 24px; background: #fff; }
-    .exp-card h4 {
-      font-family: var(--font-display); font-size: 16px; font-weight: 700; text-transform: uppercase;
-    }
-    .exp-org { font-size: 13px; color: var(--primary); font-weight: 500; margin: 2px 0 8px; }
-    .exp-card p { font-size: 13px; color: var(--on-surface-variant); }
-
-    /* ===== CONTACT ===== */
-    .contact-head-label {
-      display: inline-flex; align-items: center; width: fit-content;
-      font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; text-transform: uppercase;
-      padding: 8px 16px; background: var(--brick-yellow); border: 4px solid var(--on-surface);
-      box-shadow: 4px 4px var(--on-surface); margin-bottom: 32px;
-    }
-    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
-    .contact-grid > * { min-width: 0; }
-    @media (min-width: 1024px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-    .contact-left h3 {
-      font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 800; text-transform: uppercase; line-height: 1.15; margin-bottom: 16px;
-    }
-    .contact-left h3 span { color: var(--primary); }
-    .contact-left > p { font-size: 18px; margin-bottom: 24px; }
-    .hire-btn { margin-bottom: 28px; }
-    .social-row { display: flex; gap: 16px; }
-    .social-btn {
-      width: 56px; height: 56px; background: #fff; border: 4px solid var(--on-surface);
-      box-shadow: 4px 4px var(--on-surface); border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .social-btn:hover { transform: translateY(-4px); box-shadow: 8px 8px var(--on-surface); }
-    .social-btn img { width: 24px; height: 24px; }
-
-    .contact-form-card { position: relative; padding: 32px; }
-    .contact-form-card .float-studs { position: absolute; top: -12px; left: 32px; display: flex; gap: 24px; }
-    .contact-form-card .float-studs .stud { width: 24px; height: 24px; background: #fff; }
-    .form-field { margin-bottom: 16px; }
-    .form-field label {
-      display: block; font-family: var(--font-display); font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
-    }
-    .form-field input, .form-field textarea {
-      width: 100%; padding: 12px 14px; background: #fff;
-      border: 3px solid var(--on-surface); font: inherit; color: var(--on-surface);
-      box-shadow: inset 2px 2px 0 rgba(26, 28, 28, 0.06);
-    }
-    .form-field input:focus, .form-field textarea:focus {
-      outline: none; background: var(--surface-container-low);
-    }
-    .form-status { font-size: 0.85rem; font-weight: 500; min-height: 1.3em; }
-    .form-status.ok { color: #0a7d2c; }
-    .form-status.err { color: var(--primary); }
-
-    /* ===== FOOTER ===== */
-    footer {
-      background: var(--on-surface); color: #fff;
-      padding: 56px 0 32px; border-top: 4px solid var(--on-surface);
-    }
-    .footer-inner {
-      display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
-    }
-    .footer-cta {
-      position: relative; width: 100%; max-width: 860px;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      padding: 28px; background: var(--brick-yellow); text-align: left;
-    }
-    .footer-cta-copy { min-width: 0; }
-    .footer-cta-eyebrow {
-      font-family: var(--font-display); font-size: 11px; font-weight: 800;
-      letter-spacing: 0.08em; color: var(--primary); text-transform: uppercase;
-    }
-    .footer-cta h2 {
-      margin-top: 4px; font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 2rem);
-      font-weight: 800; line-height: 1.15; text-transform: uppercase; letter-spacing: -0.02em;
-    }
-    .footer-cta .btn-primary { flex-shrink: 0; }
-    .footer-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
-    .footer-logo span { color: var(--brick-yellow); }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
-    .footer-links a {
-      font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase;
-      padding: 6px 12px; border: 2px solid transparent; transition: all 0.2s;
-    }
-    .footer-links a:hover { border-color: var(--brick-yellow); color: var(--brick-yellow); }
-    .footer-copy { font-size: 12px; color: #9ca0a3; }
-    @media (max-width: 560px) {
-      footer { padding-top: 40px; }
-      .footer-cta { flex-direction: column; align-items: stretch; gap: 16px; padding: 24px 20px; }
-      .footer-cta .btn-primary { justify-content: center; }
-    }
-
-    /* ===== MODALS ===== */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(26, 28, 28, 0.6); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      position: relative; width: 100%; max-width: 860px; max-height: 90vh; overflow-y: auto;
-      background: #fff; animation: modalPop 0.35s var(--pop);
-    }
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(24px) scale(0.94) rotate(-1deg); }
+    @keyframes slide {
+      from { opacity: 0; transform: translateX(var(--from, -48px)) rotate(var(--turn, -1.5deg)); }
       to { opacity: 1; transform: none; }
     }
-    .modal-close {
-      position: absolute; top: 14px; right: 14px; z-index: 10;
-      width: 34px; height: 34px; border: 3px solid var(--on-surface); background: #fff;
-      font-weight: 700; display: flex; align-items: center; justify-content: center;
-      box-shadow: 3px 3px var(--on-surface); transition: background 0.2s, color 0.2s;
-    }
-    .modal-close:hover { background: var(--primary); color: #fff; }
-    .modal-title-bar {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--surface-container-high); border-bottom: 4px solid var(--on-surface);
-      padding: 12px 20px; position: sticky; top: 0;
-    }
-    .modal-title-bar .win-dots { display: flex; gap: 6px; }
-    .modal-title-bar .win-dots span {
-      width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--on-surface);
-    }
-    .modal-title-bar .win-dots span:nth-child(1) { background: var(--primary); }
-    .modal-title-bar .win-dots span:nth-child(2) { background: var(--brick-yellow); }
-    .modal-title-bar .win-dots span:nth-child(3) { background: var(--brick-blue); }
-    .modal-title-bar h3 {
-      font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
-    }
-    .modal-body { padding: 32px; }
+    .slide.from-right { --from: 48px; --turn: 1.5deg; }
 
-    .case-meta { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 24px; }
-    .case-meta div {
-      padding: 6px 12px; background: var(--surface-container); border: 2px solid var(--on-surface);
-      font-size: 12px;
+    /* ===== PROYEK ===== */
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 48px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 4px; }
+    .filters button {
+      min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: none; font-weight: 500; cursor: pointer;
     }
-    .case-meta strong { font-family: var(--font-display); text-transform: uppercase; font-size: 11px; }
+    .filters button:hover { background: var(--plate); }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
-    /* ===== REVEAL ANIMATIONS ===== */
-    .reveal, .reveal-left, .reveal-right, .reveal-pop {
-      opacity: 0; will-change: opacity, transform;
+    .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 26px 8px; padding-top: var(--stud-h); }
+    .project {
+      grid-column: span 5; display: flex; flex-direction: column; min-height: 300px;
+      padding: clamp(24px, 3vw, 36px); text-decoration: none;
     }
-    .reveal { transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s var(--pop); }
-    .reveal-left { transform: translate(-36px, 10px) rotate(-1.5deg); transition: opacity 0.65s cubic-bezier(.16,1,.3,1), transform 0.65s cubic-bezier(.34,1.45,.64,1); }
-    .reveal-right { transform: translate(36px, 10px) rotate(1.5deg); transition: opacity 0.65s cubic-bezier(.16,1,.3,1), transform 0.65s cubic-bezier(.34,1.45,.64,1); }
-    .reveal-pop { transform: translateY(20px) scale(0.92) rotate(-2deg); transition: opacity 0.55s cubic-bezier(.16,1,.3,1), transform 0.55s cubic-bezier(.34,1.6,.64,1); }
-    .in-view { opacity: 1 !important; transform: none !important; }
+    .project:nth-child(4n+1), .project:nth-child(4n) { grid-column: span 7; }
+    .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .project h3 { font-size: clamp(1.625rem, 3vw, 2.375rem); font-weight: 700; letter-spacing: -0.02em; }
+    .project p { max-width: 48ch; margin-top: 14px; }
+    .project-tech { margin-top: auto; padding-top: 28px; font-weight: 600; }
+    .project-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-bottom: 5px; }
+    .project-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .project { transition: translate .15s; }
+    .project:hover { translate: 0 -6px; }
+    .project:active { translate: 0 0; }
+    .project:hover .project-link { text-decoration-thickness: 4px; }
+    @media (max-width: 767px) {
+      .project, .project:nth-child(n) { grid-column: 1 / -1; min-height: 0; }
+    }
 
-    .delay-100 { transition-delay: 0.1s; }
-    .delay-150 { transition-delay: 0.15s; }
-    .delay-200 { transition-delay: 0.2s; }
-    .delay-300 { transition-delay: 0.3s; }
-    .delay-400 { transition-delay: 0.4s; }
-    @media (max-width: 480px) {
-      .wrap { padding-right: 16px; padding-left: 16px; }
-      .sec-pad { padding-bottom: 88px; }
-      .hero-tag { right: 0; }
-      .skills-grid { grid-template-columns: minmax(0, 1fr); }
-      .skill-card { min-width: 0; }
-      .reveal-left, .reveal-right { transform: translateY(16px); }
-      .modal-title-bar { gap: 8px; padding: 10px 12px; }
-      .modal-title-bar .win-dots { gap: 4px; }
-      .modal-title-bar .win-dots span { width: 11px; height: 11px; }
-      .modal-title-bar h3 { padding-right: 34px; font-size: 10px; overflow-wrap: anywhere; }
-      .modal-body { padding: 20px; }
+    /* ===== TENTANG ===== */
+    .about { position: relative; background: var(--plate); }
+    .car {
+      display: none; position: absolute; left: 0; bottom: 100%; margin-bottom: -1px; border: 0; background: none; line-height: 0; cursor: pointer;
     }
+    .anim .car { display: block; }
+    .about { overflow-x: clip; }
+    .wheel { transform-box: fill-box; transform-origin: center; rotate: var(--spin, 0rad); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 7vw, 104px); }
+    .about-text p { max-width: 52ch; margin-top: 24px; font-size: 1.1875rem; }
+    .about h3 { font-size: 1.375rem; font-weight: 700; }
+    .edu li { padding-block: 20px; border-bottom: 2px solid #c6cdd9; }
+    .edu li:last-child { border-bottom: 0; }
+    .edu strong { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+    .edu span { display: block; color: var(--muted); }
+    @media (max-width: 899px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ===== KEAHLIAN: dinding balok, satu baris per bidang ===== */
+    .skills h2 { margin-bottom: 56px; }
+    .wall { --edge: #cfd6e1; }
+    .wall-row { display: flex; }
+    .wall-row > .brick { display: flex; align-items: center; min-height: 96px; padding: 16px 24px 21px; font-weight: 600; }
+    .wall-row > h3 { flex: 0 0 var(--w); font-size: 1.25rem; }
+    .wall-row > .skill {
+      --c: #f3f5f9; flex: var(--g) 1 0; gap: 14px; min-width: 0;
+      box-shadow: inset 0 -5px var(--edge), inset -2px 0 var(--edge);
+    }
+    .wall-row > .skill::before { background: var(--edge); }
+    .skill img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+    /* Tonjolan tertutup baris di atasnya, seperti balok yang benar-benar terpasang */
+    .wall-row:not(:first-child) > .brick::before { display: none; }
+    @media (max-width: 767px) {
+      .wall-row { flex-wrap: wrap; }
+      .wall-row > h3 { flex-basis: 100%; min-height: 60px; }
+      .wall-row > .brick { padding-inline: 14px; }
+      .wall-row > .skill { flex-basis: calc(50% - 1px); min-height: 76px; gap: 10px; }
+      .wall-row > .skill::before { display: none; }
+    }
+
+    /* ===== KONTAK ===== */
+    .contact { --plate-top: #1447db; --plate-shade: #0732ac; background-color: var(--blue); color: #fff; }
+    .contact :focus-visible { outline-color: var(--yellow); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px clamp(40px, 7vw, 104px); align-items: start; }
+    .contact-copy { background: var(--blue); box-shadow: 0 0 24px 24px var(--blue); }
+    .contact-copy p { max-width: 42ch; margin-top: 20px; font-size: 1.1875rem; }
+    .contact-mail { display: inline-block; margin-top: 28px; font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 600; text-underline-offset: 5px; }
+    .social { margin-top: 28px; }
+    .social a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-underline-offset: 4px; }
+    .social img { width: 22px; height: 22px; filter: invert(1); }
+    .form { padding: clamp(24px, 4vw, 40px); color: var(--ink); }
+    .form :focus-visible { outline-color: var(--blue); }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .field input, .field textarea {
+      display: block; width: 100%; min-height: 50px; padding: 11px 14px;
+      background: #fff; border: 2px solid #7d879b; border-radius: 4px;
+    }
+    .field textarea { resize: vertical; }
+    .form .btn { width: 100%; }
+    .form-status { margin-top: 12px; min-height: 1.6em; font-weight: 500; }
+    .form-status.ok { color: var(--green); }
+    .form-status.err { color: var(--red); }
+    @media (max-width: 899px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    .to-top {
+      position: fixed; z-index: 40; right: 20px; bottom: 20px; --stud-w: 28px;
+      display: grid; place-items: center; width: 56px; height: 56px; padding-bottom: 4px;
+      visibility: hidden; opacity: 0; transform: translateY(24px); transition: .2s;
+    }
+    .to-top.show { visibility: visible; opacity: 1; transform: none; }
+
+    footer { background: var(--ink); color: #fff; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <!-- ===== NAV ===== -->
   <header class="nav">
-    <div class="nav-inner">
-      <a href="#home" class="logo" data-nav>
-        AFIF NIKO<span class="logo-badge">. dev</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-        <a href="#home" data-nav>Home</a>
-        <a href="#about" data-nav>About Me</a>
-        <a href="#projects" data-nav>Projects</a>
-        <a href="#skills" data-nav>Skills</a>
-        <a href="#contact" data-nav>Contact</a>
-      </nav>
-      <button type="button" class="btn-primary brick-btn nav-cta" data-open="aboutModal">
-        Contact Me
-        <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
-      </button>
-      <button type="button" class="nav-burger" id="navBurger" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mobileMenu">
+    <div class="wrap nav-inner">
+      <a href="#home" class="logo">Afif Niko</a>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#projects">Proyek</a>
+        <a href="#about">Tentang</a>
+        <a href="#skills">Keahlian</a>
+        <a href="#contact">Kontak</a>
+      </nav>
     </div>
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Navigasi seluler">
-      <a href="#home" data-nav>Home</a>
-      <a href="#about" data-nav>About Me</a>
-      <a href="#projects" data-nav>Projects</a>
-      <a href="#skills" data-nav>Skills</a>
-      <a href="#contact" data-nav>Contact</a>
-    </nav>
   </header>
 
-  <main class="lego-dot-bg">
-    <!-- ===== HERO ===== -->
-    <section id="home" class="hero wrap">
-      <div class="hero-grid">
-        <div class="reveal-left">
-          <div class="hero-status">
-            <span class="dot"></span>
-            STATUS: READY TO BUILD
-          </div>
-          <h1 style="margin-top:24px;">AFIF NIKO<br /><span>NICKSS</span></h1>
-          <div class="brick-card hero-desc-card" style="margin-top:24px;">
-            <p>Saya <strong>Afif Niko</strong> (Nickss), mahasiswa <strong>Universitas Teknologi Yogyakarta</strong> yang aktif membangun aplikasi web dan mobile — dari HTML, CSS, JavaScript, hingga Flutter.</p>
-            <div class="hero-roles">
-              <span class="hero-role">Full Stack Developer</span>
-              <span class="hero-role">Mobile Developer</span>
-              <span class="hero-role">UI/UX Learner</span>
-              <span class="hero-role">Open to Collaborate</span>
-            </div>
-          </div>
+  <main>
+    <section id="home" class="hero">
+      <div class="stage plate" id="stage">
+      <div class="wrap hero-grid">
+        <canvas id="buildCanvas" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <h1>Afif<br />Niko</h1>
+          <p class="hero-lead">Panggil saja Nickss. Full stack dan mobile developer, mahasiswa Informatika di Yogyakarta, terbuka untuk kolaborasi.</p>
           <div class="hero-actions">
-            <a href="#projects" class="btn-primary brick-btn">
-              <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
-              VIEW PROJECTS
-              <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
-            </a>
-            <a href="#contact" class="btn-secondary brick-btn">CONTACT ME</a>
+            <a href="#projects" class="btn c-blue">Lihat proyek</a>
+            <a href="#contact" class="btn c-ink">Hubungi saya</a>
           </div>
         </div>
+        <div class="hero-photo"><img src="avatar.png" width="1024" height="1536" alt="Ilustrasi Afif Niko memakai topi hitam dan hoodie biru" /></div>
+      </div>
+      <div class="course">
+        <div class="brick c-blue"><strong id="countProjects">4</strong> proyek di GitHub</div>
+        <div class="brick c-green"><strong>2+</strong> tahun pengalaman</div>
+        <div class="brick c-red"><strong id="countSkills">10</strong> teknologi dan alat</div>
+      </div>
+      <p class="build-hint" aria-hidden="true">Gulir untuk membangun</p>
+      </div>
+    </section>
 
-        <div class="hero-photo reveal-right delay-150">
-          <div class="hero-frame" id="heroFrame">
-            <div class="frame-studs-top">
-              <span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span>
-            </div>
-            <div class="frame-studs-bottom">
-              <span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span>
-            </div>
-            <div class="corner-stud tl"><span></span></div>
-            <div class="corner-stud tr"><span></span></div>
-            <div class="corner-stud bl"><span></span></div>
-            <div class="corner-stud br"><span></span></div>
-            <img src="avatar.png" alt="Afif Niko" />
-          </div>
-          <div class="hero-tag">★ OPEN TO WORK</div>
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="sec-head slide">
+          <h2>Proyek yang sudah dibangun</h2>
+          <div class="filters" id="projectFilters" role="group" aria-label="Saring proyek"></div>
         </div>
+        <div class="projects" id="projectsGrid"></div>
       </div>
     </section>
 
-    <!-- ===== STATS ===== -->
-    <section class="wrap sec-pad" style="padding-top:48px;">
-      <div class="stats-grid">
-        <div class="stat-card brick-card reveal-pop"><div class="stat-value" data-count="4" data-suffix="+">0+</div><div class="stat-label">Projects Completed</div></div>
-        <div class="stat-card brick-card reveal-pop delay-100"><div class="stat-value" data-count="2" data-suffix="+">0+</div><div class="stat-label">Years of Experience</div></div>
-        <div class="stat-card brick-card reveal-pop delay-200"><div class="stat-value" data-count="8" data-suffix="+">0+</div><div class="stat-label">Tech Mastered</div></div>
-        <div class="stat-card brick-card reveal-pop delay-300"><div class="stat-value" data-count="100" data-suffix="%">0%</div><div class="stat-label">Passion for Code</div></div>
-      </div>
-    </section>
-
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="wrap sec-pad">
-      <div class="sec-head">
-        <div class="reveal-left">
-          <p class="sec-eyebrow">Selected Works</p>
-          <h2 class="sec-title">BUILT <span class="alt">PROJECTS</span></h2>
-        </div>
-        <div class="filter-tabs reveal-right" id="projectFilters"></div>
-      </div>
-      <div class="projects-grid" id="projectsGrid"></div>
-      <div class="view-more-wrap" id="projectMore"></div>
-    </section>
-
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="wrap sec-pad">
-      <div class="reveal-pop" style="margin-bottom:32px;">
-        <span class="contact-head-label">ABOUT ME</span>
-      </div>
-      <div class="about-grid">
-        <div class="about-card brick-card reveal-left delay-100">
-          <div class="float-studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
-          <h3>I create digital experiences.</h3>
-          <p>Saya <strong>Afif Niko</strong> (<strong>Nickss</strong>), mahasiswa <strong>Universitas Teknologi Yogyakarta</strong> yang aktif membangun aplikasi web dan mobile. Fokus belajar &amp; mengembangkan proyek menggunakan HTML, CSS, JavaScript, dan Flutter.</p>
+    <section id="about" class="section about">
+      <button type="button" class="car" id="car" aria-label="Gas mobil brick">
+        <svg viewBox="0 0 120 58" width="120" height="58" aria-hidden="true">
+          <path fill="#cf1f28" d="M40 4h8V0h12v4h8V0h12v4h4v18H40z"/>
+          <path fill="#bfe0f5" d="M46 9h14v13H46zM65 9h14v13H65z"/>
+          <path fill="#cf1f28" d="M4 22h112v20H4z"/><path fill="#0003" d="M4 38h112v4H4z"/>
+          <path fill="#ffcf1a" d="M108 25h8v8h-8z"/><path fill="#1b2233" d="M0 36h8v6H0zM112 36h8v6h-8z"/>
+          <g class="wheel"><circle cx="30" cy="44" r="13" fill="#1b2233"/><path fill="#e6eaf0" d="M28 36h4v16h-4zM22 42h16v4H22z"/></g>
+          <g class="wheel"><circle cx="90" cy="44" r="13" fill="#1b2233"/><path fill="#e6eaf0" d="M88 36h4v16h-4zM82 42h16v4H82z"/></g>
+        </svg>
+      </button>
+      <div class="wrap about-grid">
+        <div class="about-text slide">
+          <h2>Tentang saya</h2>
+          <p>Saya Afif Niko (Nickss), mahasiswa Universitas Teknologi Yogyakarta yang aktif membangun aplikasi web dan mobile. Fokus belajar dan mengembangkan proyek menggunakan HTML, CSS, JavaScript, dan Flutter.</p>
           <p>Terbuka untuk kolaborasi proyek maupun freelance.</p>
-          <div class="about-loc">
-            <span class="material-symbols-outlined">location_on</span>
-            Yogyakarta, Indonesia
-          </div>
         </div>
-        <div class="about-right reveal-right delay-150">
-          <span class="edu-label">EDUCATION</span>
-          <div class="edu-list">
-            <div class="edu-card brick-card reveal-pop">
-              <div class="edu-logo">🎓</div>
-              <div>
-                <h4>Universitas Teknologi Yogyakarta</h4>
-                <p style="font-size:13px;color:var(--on-surface-variant);">S1 — Informatika</p>
-                <span class="edu-period">2024 — SEKARANG</span>
-              </div>
-            </div>
-            <div class="edu-card brick-card reveal-pop delay-100">
-              <div class="edu-logo">🏫</div>
-              <div>
-                <h4>SMK — SMKN 3 Yogyakarta</h4>
-                <p style="font-size:13px;color:var(--on-surface-variant);">Teknik kendaraan Ringan</p>
-                <span class="edu-period">LULUS</span>
-              </div>
-            </div>
-          </div>
+        <div class="slide from-right">
+          <h3>Pendidikan</h3>
+          <ul class="edu">
+            <li><strong>Universitas Teknologi Yogyakarta</strong><span>S1 Informatika</span><span>2024 sampai sekarang</span></li>
+            <li><strong>SMKN 3 Yogyakarta</strong><span>Teknik Kendaraan Ringan</span><span>Lulus</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section id="skills" class="wrap sec-pad">
-      <div class="sec-head">
-        <div class="reveal-left">
-          <p class="sec-eyebrow">Technical Arsenal</p>
-          <h2 class="sec-title">BRICKBOX <span class="alt">// SKILLS</span></h2>
-        </div>
-        <div class="filter-tabs reveal-right" id="skillFilters"></div>
+    <section id="skills" class="section skills">
+      <div class="wrap">
+        <h2 class="slide">Keahlian</h2>
+        <div class="wall" id="skillsWall"></div>
       </div>
-      <div class="skills-grid" id="skillsGrid"></div>
-      <div class="view-more-wrap" id="skillMore"></div>
     </section>
 
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="wrap sec-pad">
-      <div class="reveal-pop">
-        <span class="contact-head-label">CONTACT</span>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-left reveal-left delay-100">
-          <h3>LET'S BUILD<br /><span>SOMETHING TOGETHER</span></h3>
-          <p>Punya proyek menarik, peluang kolaborasi, atau sekadar ingin menyapa? Kirim pesan lewat form ini atau hubungi saya di media sosial!</p>
-          <div class="hire-btn">
-            <a href="mailto:afifniko2326@gmail.com" class="btn-primary brick-btn" style="position:relative;">
-              <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
-              <span class="material-symbols-outlined" style="font-size:22px;color:var(--brick-yellow);">rocket_launch</span>
-              HIRE ME
-              <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
-            </a>
-          </div>
-          <div class="social-row">
-            <a class="social-btn" href="https://github.com/apipniko" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-              <img src="https://cdn.simpleicons.org/github/1a1c1c" alt="GitHub" />
-            </a>
-            <a class="social-btn" href="https://www.instagram.com/afifniko_" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
-              <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" />
-            </a>
-            <a class="social-btn" href="https://www.tiktok.com/@nicckss___" target="_blank" rel="noreferrer" aria-label="TikTok" title="TikTok">
-              <img src="https://cdn.simpleicons.org/tiktok/1a1c1c" alt="TikTok" />
-            </a>
-          </div>
+    <section id="contact" class="section contact plate">
+      <div class="wrap contact-grid">
+        <div class="contact-copy slide">
+          <h2>Ayo bangun sesuatu bersama</h2>
+          <p>Punya proyek menarik, peluang kolaborasi, atau sekadar ingin menyapa? Kirim pesan lewat form ini atau hubungi saya di media sosial.</p>
+          <a class="contact-mail" href="mailto:afifniko2326@gmail.com">afifniko2326@gmail.com</a>
+          <ul class="social">
+            <li><a href="https://github.com/apipniko" target="_blank" rel="noreferrer"><img src="assets/icons/github.svg" alt="" />GitHub @apipniko</a></li>
+            <li><a href="https://www.instagram.com/afifniko_" target="_blank" rel="noreferrer"><img src="assets/icons/instagram.svg" alt="" />Instagram @afifniko_</a></li>
+            <li><a href="https://www.tiktok.com/@nicckss___" target="_blank" rel="noreferrer"><img src="assets/icons/tiktok.svg" alt="" />TikTok @nicckss___</a></li>
+          </ul>
         </div>
-        <div class="contact-form-card brick-card reveal-right delay-200">
-          <div class="float-studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></div>
-          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="a9aceacb-63ee-401b-a4bd-94ab6409b87c" />
-            <input type="hidden" name="subject" value="Pesan Baru dari Portofolio!" />
-            <input type="hidden" name="from_name" value="Portofolio Afif Niko" />
-            <div class="form-field">
-              <label for="fName">Nama *</label>
-              <input id="fName" type="text" name="name" placeholder="e.g. John Doe" required />
-            </div>
-            <div class="form-field">
-              <label for="fEmail">Email *</label>
-              <input id="fEmail" type="email" name="email" placeholder="e.g. john@example.com" required />
-            </div>
-            <div class="form-field">
-              <label for="fMsg">Pesan *</label>
-              <textarea id="fMsg" name="message" rows="5" placeholder="What would you like to build or discuss?" required></textarea>
-            </div>
-            <button type="submit" class="btn-primary brick-btn" style="width:100%;justify-content:center;">
-              <span class="studs"><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
-              SEND MESSAGE
-              <span class="material-symbols-outlined" style="font-size:18px;">send</span>
-            </button>
-            <div class="form-status" id="formStatus"></div>
-          </form>
-        </div>
+        <form id="contactForm" class="form brick drop" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="a9aceacb-63ee-401b-a4bd-94ab6409b87c" />
+          <input type="hidden" name="subject" value="Pesan Baru dari Portofolio!" />
+          <input type="hidden" name="from_name" value="Portofolio Afif Niko" />
+          <div class="field">
+            <label for="fName">Nama</label>
+            <input id="fName" type="text" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" type="email" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="fMsg">Pesan</label>
+            <textarea id="fMsg" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn c-red">Kirim pesan</button>
+          <div class="form-status" id="formStatus" role="status"></div>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <a href="#home" class="to-top brick c-yellow" id="toTop" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg>
+  </a>
+
   <footer>
-    <div class="wrap footer-inner">
-      <section class="footer-cta brick-card" aria-label="Start a project">
-        <span class="studs" aria-hidden="true"><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span></span>
-        <div class="footer-cta-copy">
-          <p class="footer-cta-eyebrow">Got a project in mind?</p>
-          <h2>Let's build it together.</h2>
-        </div>
-        <a href="#contact" class="btn-primary brick-btn" data-nav>
-          Start a conversation
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
-        </a>
-      </section>
-      <a href="#home" class="footer-logo" data-nav>AFIF NIKO<span>. dev</span></a>
-      <div class="footer-links">
-        <a href="#home" data-nav>Home</a>
-        <a href="#about" data-nav>About</a>
-        <a href="#projects" data-nav>Projects</a>
-        <a href="#skills" data-nav>Skills</a>
-        <a href="#contact" data-nav>Contact</a>
-        <a href="https://github.com/apipniko" target="_blank" rel="noreferrer">GitHub</a>
-      </div>
-      <p class="footer-copy">© <span id="year"></span> Afif Niko (@apipniko) — Yogyakarta.</p>
+    <div class="wrap">
+      <span>© <span id="year"></span> Afif Niko</span>
+      <span>Yogyakarta, Indonesia</span>
     </div>
   </footer>
 
-  <!-- ===== MODALS ===== -->
-  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Contact">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
-      <div class="modal-title-bar">
-        <div class="win-dots"><span></span><span></span><span></span></div>
-        <h3>CONTACT_FORM // AFIF NIKO</h3>
-      </div>
-      <div class="modal-body">
-        <div class="contact-grid" style="gap:32px;">
-          <div>
-            <h3 style="font-family:var(--font-display);text-transform:uppercase;font-size:1.5rem;font-weight:800;margin-bottom:12px;">Let's talk.</h3>
-            <p style="font-size:14px;margin-bottom:16px;">Saya <strong>Afif Niko</strong> (Nickss), mahasiswa <strong>Universitas Teknologi Yogyakarta</strong>. Terbuka untuk kolaborasi proyek maupun freelance.</p>
-            <div class="social-row">
-              <a class="social-btn" style="width:44px;height:44px;" href="https://github.com/apipniko" target="_blank" rel="noreferrer" aria-label="GitHub"><img style="width:18px;height:18px;" src="https://cdn.simpleicons.org/github/1a1c1c" alt="" /></a>
-              <a class="social-btn" style="width:44px;height:44px;" href="https://www.instagram.com/afifniko_" target="_blank" rel="noreferrer" aria-label="Instagram"><img style="width:18px;height:18px;" src="https://cdn.simpleicons.org/instagram/E4405F" alt="" /></a>
-              <a class="social-btn" style="width:44px;height:44px;" href="https://www.tiktok.com/@nicckss___" target="_blank" rel="noreferrer" aria-label="TikTok"><img style="width:18px;height:18px;" src="https://cdn.simpleicons.org/tiktok/1a1c1c" alt="" /></a>
-            </div>
-          </div>
-          <form id="modalContactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <input type="hidden" name="access_key" value="a9aceacb-63ee-401b-a4bd-94ab6409b87c" />
-            <input type="hidden" name="subject" value="Pesan Baru dari Portofolio!" />
-            <input type="hidden" name="from_name" value="Portofolio Afif Niko" />
-            <div class="form-field">
-              <label for="mName">Nama *</label>
-              <input id="mName" type="text" name="name" placeholder="e.g. John Doe" required />
-            </div>
-            <div class="form-field">
-              <label for="mEmail">Email *</label>
-              <input id="mEmail" type="email" name="email" placeholder="e.g. john@example.com" required />
-            </div>
-            <div class="form-field">
-              <label for="mMsg">Pesan *</label>
-              <textarea id="mMsg" name="message" rows="4" placeholder="What would you like to build or discuss?" required></textarea>
-            </div>
-            <button type="submit" class="btn-primary brick-btn" style="width:100%;justify-content:center;">SEND MESSAGE</button>
-            <div class="form-status" id="modalFormStatus"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="caseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Case Study">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
-      <div class="modal-title-bar">
-        <div class="win-dots"><span></span><span></span><span></span></div>
-        <h3 id="caseModalTitle">CASE_STUDY</h3>
-      </div>
-      <div class="modal-body" id="caseBody"></div>
-    </div>
-  </div>
-
   <script>
-    // ponytail: inline data arrays instead of JSON fetch — works over file:// with zero server; extract to JSON when CMS/API needed
+    // Animasi hanya aktif bila pengguna tidak meminta gerakan dikurangi.
+    const ANIM = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.toggle('anim', ANIM);
+
+    // Tambah proyek atau keahlian cukup di dua daftar ini.
+    // category: Web | Mobile | Lainnya
     const PROJECTS = [
       {
-        id: 'portal',
         title: 'Aplikasi Portal',
         category: 'Mobile',
         year: '2026',
@@ -909,7 +453,6 @@
         url: 'https://github.com/apipniko/aplikasi_portal'
       },
       {
-        id: 'warung',
         title: 'Warung Mbak Upik',
         category: 'Web',
         year: '2026',
@@ -918,7 +461,6 @@
         url: 'https://github.com/apipniko/Warung-Mbak-Upik'
       },
       {
-        id: 'apk',
         title: 'Project APK Mobile',
         category: 'Web',
         year: '2026',
@@ -927,269 +469,283 @@
         url: 'https://github.com/apipniko/project_apk_mobile'
       },
       {
-        id: 'rpl',
         title: 'Kolaborasi Project RPL',
-        category: 'Other',
+        category: 'Lainnya',
         year: '2026',
         desc: 'Proyek tim Rekayasa Perangkat Lunak berbasis web menggunakan alur kerja Git & GitHub.',
         tech: ['HTML', 'CSS', 'Git'],
         url: 'https://github.com/apipniko/kolaborasi_project_rpl'
       }
     ];
+    const CATEGORY_COLOR = { Web: 'c-blue', Mobile: 'c-green', Lainnya: 'c-yellow' };
 
+    // w: lebar balok label, g: lebar relatif tiap balok (supaya sambungannya tidak sejajar)
     const SKILLS = [
-      { name: 'HTML5', cat: 'Frontend Web', group: 'Development', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-      { name: 'CSS3', cat: 'Frontend Web', group: 'Development', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
-      { name: 'JAVASCRIPT', cat: 'Frontend Web', group: 'Development', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-      { name: 'FLUTTER', cat: 'Mobile', group: 'Development', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-      { name: 'DART', cat: 'Mobile', group: 'Development', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg' },
-      { name: 'FIGMA', cat: 'UI/UX Design', group: 'Design', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
-      { name: 'UI/UX DESIGN', cat: 'UI/UX Design', group: 'Design', logo: 'https://cdn.simpleicons.org/framer/0055FF' },
-      { name: 'GIT', cat: 'Tools & Systems', group: 'Tools', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-      { name: 'GITHUB', cat: 'Tools & Systems', group: 'Tools', logo: 'https://cdn.simpleicons.org/github/1a1c1c' },
-      { name: 'VS CODE', cat: 'Tools & Systems', group: 'Tools', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg' }
+      { group: 'Web', color: 'c-blue', w: '20%', items: [['HTML5', 'html5', 3], ['CSS3', 'css3', 3], ['JavaScript', 'javascript', 4]] },
+      { group: 'Mobile', color: 'c-green', w: '27%', items: [['Flutter', 'flutter', 5], ['Dart', 'dart', 4]] },
+      { group: 'Desain', color: 'c-yellow', w: '20%', items: [['Figma', 'figma', 4], ['UI/UX Design', 'uiux', 5]] },
+      { group: 'Alat kerja', color: 'c-red', w: '27%', items: [['Git', 'git', 2], ['GitHub', 'github', 3], ['VS Code', 'vscode', 3]] }
     ];
-
-    const projectCats = ['All', 'Web', 'Mobile', 'Other'];
-    const skillGroups = ['ALL', 'Development', 'Design', 'Tools'];
-    const INITIAL_PROJECTS = 4;
-    const INITIAL_SKILLS = 8;
 
     const $ = (s) => document.querySelector(s);
 
-    // --- Render projects ---
-    let projFilter = 'All', projShowAll = false;
-    function renderProjects() {
-      const filtered = projFilter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === projFilter);
-      const shown = projShowAll ? filtered : filtered.slice(0, INITIAL_PROJECTS);
-      const hidden = filtered.length - INITIAL_PROJECTS;
-      $('#projectsGrid').innerHTML = shown.map((p, i) => `
-        <article class="project-card brick-card reveal-pop" style="transition-delay:${(i % 3) * 0.1}s">
-          <div data-case="${PROJECTS.indexOf(p)}">
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-cat cat-${p.category.toLowerCase().replace('/', '')}">${p.category}</span>
-                <span class="project-year">${p.year}</span>
-              </div>
-              <h3 data-case="${PROJECTS.indexOf(p)}">${p.title}</h3>
-              <p>${p.desc}</p>
-              <div class="project-tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
-            </div>
-          </div>
-          <div class="project-foot">
-            <span class="case-link" data-case="${PROJECTS.indexOf(p)}">READ CASE STUDY <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span></span>
-            <div class="project-links">
-              <a href="${p.url}" target="_blank" rel="noreferrer" title="GitHub Repository"><span class="material-symbols-outlined" style="font-size:18px;">code</span></a>
-              <a href="${p.url}" target="_blank" rel="noreferrer" title="Open Project"><span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span></a>
-            </div>
-          </div>
-        </article>
-      `).join('');
-      $('#projectMore').innerHTML = hidden > 0 && !projShowAll
-        ? `<button type="button" class="btn-secondary brick-btn" id="moreProjects">↓ VIEW ALL PROJECTS (${hidden} MORE)</button>`
-        : '';
-      observeReveals();
-    }
-
-    // --- Render skills ---
-    let skillFilter = 'ALL', skillShowAll = false;
-    function renderSkills() {
-      const filtered = skillFilter === 'ALL' ? SKILLS : SKILLS.filter(s => s.group === skillFilter);
-      const shown = skillShowAll ? filtered : filtered.slice(0, INITIAL_SKILLS);
-      const hidden = filtered.length - INITIAL_SKILLS;
-      $('#skillsGrid').innerHTML = shown.map((s, i) => `
-        <div class="skill-card reveal-pop" style="transition-delay:${(i % 4) * 0.1}s">
-          <div class="skill-icon"><img src="${s.logo}" alt="${s.name}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>
-          <div>
-            <h4>${s.name}</h4>
-            <span class="skill-cat">${s.cat}</span>
-          </div>
-        </div>
-      `).join('');
-      $('#skillMore').innerHTML = hidden > 0 && !skillShowAll
-        ? `<button type="button" class="btn-secondary brick-btn" id="moreSkills">↓ VIEW ALL SKILLS (${hidden} MORE)</button>`
-        : '';
-      observeReveals();
-    }
-
-    // --- Filters ---
-    function renderFilters() {
-      $('#projectFilters').innerHTML = projectCats.map(c =>
-        `<button type="button" class="filter-tab ${projFilter === c ? 'active' : ''}" data-pfilter="${c}">${c}</button>`
-      ).join('');
-      $('#skillFilters').innerHTML = skillGroups.map(c =>
-        `<button type="button" class="filter-tab ${skillFilter === c ? 'active' : ''}" data-sfilter="${c}">${c}</button>`
-      ).join('');
-    }
-
-    document.addEventListener('click', (e) => {
-      const pf = e.target.closest('[data-pfilter]');
-      if (pf) { projFilter = pf.dataset.pfilter; projShowAll = false; renderFilters(); renderProjects(); return; }
-      const sf = e.target.closest('[data-sfilter]');
-      if (sf) { skillFilter = sf.dataset.sfilter; skillShowAll = false; renderFilters(); renderSkills(); return; }
-      if (e.target.closest('#moreProjects')) { projShowAll = true; renderProjects(); return; }
-      if (e.target.closest('#moreSkills')) { skillShowAll = true; renderSkills(); return; }
-
-      // Case study modal
-      const caseBtn = e.target.closest('[data-case]');
-      if (caseBtn) {
-        const p = PROJECTS[Number(caseBtn.dataset.case)];
-        $('#caseModalTitle').textContent = 'CASE_STUDY // ' + p.title.toUpperCase();
-        $('#caseBody').innerHTML = `
-          <p class="sec-eyebrow">Case Study</p>
-          <h2 style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;text-transform:uppercase;margin-bottom:8px;">${p.title}</h2>
-          <div class="case-meta">
-            <div><strong>Role:</strong> Developer</div>
-            <div><strong>Year:</strong> ${p.year}</div>
-            <div><strong>Stack:</strong> ${p.tech.join(', ')}</div>
-          </div>
-          <p style="margin-bottom:24px;">${p.desc}</p>
-          <a href="${p.url}" target="_blank" rel="noreferrer" class="btn-primary brick-btn">
-            LIHAT DI GITHUB
-            <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
-          </a>
-        `;
-        return openModal('caseModal');
-      }
-
-      // Modals
-      const openBtn = e.target.closest('[data-open]');
-      if (openBtn) return openModal(openBtn.dataset.open);
-      if (e.target.matches('[data-close]') || e.target.classList.contains('modal-backdrop')) closeAllModals();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeAllModals();
-        setMobileMenuOpen(false);
-      }
-    });
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeAllModals() { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); }
-
-    // --- Mobile menu and active navigation ---
-    const navBurger = $('#navBurger');
-    const mobileMenu = $('#mobileMenu');
-    const sections = Array.from(document.querySelectorAll('main section[id]'));
-    const navLinks = document.querySelectorAll('#navLinks a, #mobileMenu a');
-
-    function setMobileMenuOpen(open) {
-      mobileMenu.classList.toggle('open', open);
-      navBurger.setAttribute('aria-expanded', String(open));
-      navBurger.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
-    }
-
-    function setActiveNav(id) {
-      navLinks.forEach(link => {
-        const active = link.getAttribute('href') === '#' + id;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }
-
-    function updateActiveNav() {
-      let current = sections[0]?.id;
-      const activationLine = $('.nav-inner').getBoundingClientRect().bottom + 48;
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top > activationLine) break;
-        current = section.id;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        current = sections[sections.length - 1]?.id || current;
-      }
-      if (current) setActiveNav(current);
-    }
-
-    navBurger.addEventListener('click', () => setMobileMenuOpen(!mobileMenu.classList.contains('open')));
-    document.querySelectorAll('a[data-nav]').forEach(link => {
-      link.addEventListener('click', () => {
-        const id = link.getAttribute('href').slice(1);
-        if (sections.some(section => section.id === id)) setActiveNav(id);
-        if (link.closest('#mobileMenu')) setMobileMenuOpen(false);
-      });
-    });
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
-      updateActiveNav();
-    }, { passive: true });
-    window.addEventListener('hashchange', updateActiveNav);
-
-    // --- Counter animation ---
-    function animateCounters() {
-      document.querySelectorAll('[data-count]').forEach(el => {
-        const target = Number(el.dataset.count);
-        const suffix = el.dataset.suffix || '';
-        const duration = 1400;
-        const start = performance.now();
-        function tick(now) {
-          const t = Math.min(1, (now - start) / duration);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + suffix;
-          if (t < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    }
-
-    // --- Scroll reveal ---
-    let io;
+    // --- Muncul saat terlihat ---
+    // Dinding keahlian dipicu sekali sebagai satu kesatuan supaya tersusun dari baris bawah.
+    const io = new IntersectionObserver((entries) => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      (en.target.id === 'skillsWall' ? en.target.querySelectorAll('.drop') : [en.target]).forEach(el => el.classList.add('in'));
+    }), { threshold: 0.15 });
     function observeReveals() {
-      if (!io) {
-        io = new IntersectionObserver((entries) => {
-          entries.forEach(en => {
-            if (en.isIntersecting) {
-              en.target.classList.add('in-view');
-              io.unobserve(en.target);
-            }
-          });
-        }, { threshold: 0.12 });
-      }
-      document.querySelectorAll('.reveal:not(.in-view), .reveal-left:not(.in-view), .reveal-right:not(.in-view), .reveal-pop:not(.in-view)').forEach(el => io.observe(el));
+      if (!ANIM) return;
+      document.querySelectorAll('.slide:not(.in), .drop:not(.in):not(.wall .drop), #skillsWall').forEach(el => io.observe(el));
     }
 
-    // ponytail: web3forms zero-backend relay; replace endpoint if custom backend added
-    function bindForm(formId, statusId) {
-      const form = document.getElementById(formId);
-      if (!form) return;
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const status = document.getElementById(statusId);
-        status.className = 'form-status';
-        status.textContent = 'Mengirim pesan...';
-        try {
-          if (location.protocol === 'file:') {
-            throw new Error('Buka lewat web server (mis. http://localhost:8000), Web3Forms menolak file://.');
-          }
-          const res = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' },
-            body: new FormData(form)
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.success) {
-            throw new Error(data.message || 'Gagal mengirim (HTTP ' + res.status + ')');
-          }
-          status.className = 'form-status ok';
-          status.textContent = 'Pesan terkirim! Terima kasih, saya akan balas segera.';
-          form.reset();
-        } catch (err) {
-          status.className = 'form-status err';
-          status.textContent = err.message;
-        }
+    // --- Proyek ---
+    let filter = 'Semua';
+    function renderProjects() {
+      const list = PROJECTS.filter(p => filter === 'Semua' || p.category === filter);
+      $('#projectsGrid').innerHTML = list.map((p, i) => `
+        <a class="project brick drop ${CATEGORY_COLOR[p.category]}" style="--i:${i % 2};--tilt:${i % 2 ? 3 : -3}deg" href="${p.url}" target="_blank" rel="noreferrer">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="project-tech">${p.tech.join(', ')}</div>
+          <div class="project-foot"><span>${p.category}, ${p.year}</span><span class="project-link">Lihat di GitHub</span></div>
+        </a>`).join('');
+      observeReveals();
+    }
+    $('#projectFilters').innerHTML = ['Semua', ...Object.keys(CATEGORY_COLOR)].map(c =>
+      `<button type="button" aria-pressed="${c === filter}">${c}</button>`).join('');
+    $('#projectFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      filter = btn.textContent;
+      document.querySelectorAll('#projectFilters button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderProjects();
+    });
+
+    // --- Keahlian ---
+    $('#skillsWall').innerHTML = SKILLS.map((r, row) => `
+      <div class="wall-row">
+        <h3 class="brick drop ${r.color}" style="--w:${r.w};--i:${(SKILLS.length - 1 - row) * 3}">${r.group}</h3>
+        ${r.items.map(([name, icon, g], n) => `<div class="skill brick drop" style="--g:${g};--i:${(SKILLS.length - 1 - row) * 3 + n + 1}"><img src="assets/icons/${icon}.svg" alt="" />${name}</div>`).join('')}
+      </div>`).join('');
+
+    $('#countProjects').textContent = PROJECTS.length;
+    $('#countSkills').textContent = SKILLS.reduce((n, r) => n + r.items.length, 0);
+    $('#year').textContent = new Date().getFullYear();
+
+    // --- Navigasi ---
+    const burger = $('#navBurger'), nav = $('#navLinks');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+    }
+    burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger.focus(); }
+    });
+    function updateActiveNav() {
+      let current = sections.filter(s => s.getBoundingClientRect().top <= innerHeight * 0.35).pop() || sections[0];
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
+      links.forEach(a => {
+        const on = a.hash === '#' + current.id;
+        a.classList.toggle('active', on);
+        on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
       });
     }
-    bindForm('contactForm', 'formStatus');
-    bindForm('modalContactForm', 'modalFormStatus');
+    addEventListener('scroll', updateActiveNav, { passive: true });
+    addEventListener('resize', updateActiveNav, { passive: true });
 
-    // Init
-    renderFilters();
+    // --- Form kontak (Web3Forms) ---
+    $('#contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget, status = $('#formStatus'), btn = form.querySelector('button');
+      status.className = 'form-status';
+      status.textContent = 'Mengirim pesan...';
+      btn.disabled = true;
+      try {
+        if (location.protocol === 'file:') {
+          throw new Error('Buka lewat web server (mis. http://localhost:8000), Web3Forms menolak file://.');
+        }
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || 'Gagal mengirim (HTTP ' + res.status + ')');
+        status.className = 'form-status ok';
+        status.textContent = 'Pesan terkirim! Terima kasih, saya akan balas segera.';
+        form.reset();
+      } catch (err) {
+        status.className = 'form-status err';
+        status.textContent = err instanceof TypeError ? 'Pesan belum terkirim. Periksa koneksi internet, lalu coba lagi.' : err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     renderProjects();
-    renderSkills();
-    observeReveals();
-    animateCounters();
-    document.getElementById('year').textContent = new Date().getFullYear();
     updateActiveNav();
+
+    // --- Tombol ke atas dan mobil yang melaju mengikuti scroll ---
+    const car = $('#car'), about = $('#about'), toTop = $('#toTop');
+    let boost = 0;
+    function onScroll() {
+      toTop.classList.toggle('show', scrollY > innerHeight * (ANIM ? 3 : 1));
+      const top = about.getBoundingClientRect().top;
+      if (!ANIM || top < -80 || top > innerHeight + 80) return;
+      const x = (1 - top / innerHeight) * (innerWidth + 160) * 0.9 - 130 + boost;
+      car.style.transform = `translateX(${x}px)`;
+      car.style.setProperty('--spin', x / 13 + 'rad');
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    car.addEventListener('click', () => {
+      const t0 = performance.now();
+      (function turbo(now) {
+        const t = Math.min(1, Math.max(0, now - t0) / 1100);
+        boost = Math.sin(t * Math.PI) ** 2 * Math.min(320, innerWidth * 0.4);
+        onScroll();
+        if (t < 1) requestAnimationFrame(turbo);
+      })(t0);
+    });
+    onScroll();
+
+    // --- Hero: tumpukan brick tersusun jadi potret, mengikuti scroll ---
+    // Peta warna dibuat dari avatar.png. Kalau avatar diganti, peta ini perlu dibuat ulang.
+    const MOSAIC = {
+      cols: 48, rows: 72,
+      colors: ['#0739b9', '#b6b8cb', '#1c1e2c', '#6e6684', '#022786', '#425aa1', '#838fbb', '#996152', '#f6c3ac', '#372422', '#e19e88', '#bd7f6e', '#6e463d'],
+      map: '................................................/................................................/...................ccc........................../................cccccccc......................../..............cccccccccccc....................../.............cccccccccccccc...................../............cccccccccccccccc..................../............ccccccccccccccccc.................../...........cccccccccccccccccc.................../...........cccccccccccccccccc.................../...........cccccccjcjcccccccc.................../.........ccccccmhlllhhmjccccc.................../........cccccjhhlllmjmlkmcjhl.................../.......ccccccjhllmjjmmkkljmhkl................../.......ccccccchlkmhdcmkikmlhkh................../.......cccccccjjmklhliiikkllmc................../..............jdmkkiiiiikklmc.................../...............llkkkiiiikkllc.................../...............klkhliiikkkhlj.................../...............hhmhiiiikkkhlhceeaa............../..............hlllhhhlikkmlklceeeaa............./............lliklllhhiikmmkklhcccaaaa.aaa......./...........klhiiikkklkimmlkkklheeaaaaaaaaaaa..../...........klhhiiiiiiihmlkkkkleeaeeaaaaeeeaa..../...........klhh.iiiiiiillkkkleeaeaaaaeeaaaeee.../............khh..kiiiiiillkdeeaeaaaeeeaaaaaae.../............ll....lkiiicccdeeeeeaaeceaaaaaaaa.../.............l....aeklccccceeeeeeceeaaaaaaaaae../..................aecccdccceeeeeceeaaaaaaaaaae../.................aaeecclllhgeeeeeeaaaaaaaaaaae../.................aaeechiiiileeeeeeaaaaaaaaaaae../...............eaaeeffdiiiiifeeeeeeaaaaaaaaaee../..............aaaaeedfekiiiikeeeeeeaaeaaaaaaeee./.............eaaaaeegceliiiiigeeeeeaeaaaaaaeeee./.............aaaaaaebeefiiiigaaeeeaeeaaaaaeeeee./............aaaeaaafgeeekiigaaaaeeeeaaaaaeeeeee./............aaaeaaaffeefdidaaaaaaeeaaaaaaaeeeee./............aaaeaaagfggfgdaaaaaaaeaaaeeeeaaaeee./............aeaeaaabebgggeaaaaaaaaaaeeeeeeeaaee./...........aaeaeaaabebbgeeeaaaaaaaaaaaaaaaeeaee./...........aaeeeaafgebbgeeeeaaaaaaaaaaaaaaaaaae./...........aaaeeaagffbfbfeeeaaaaeaaaaeeaaeeeeee./...........aaaeeaabffgffefeeeaaeeaaaaaaeeaaeeee./..........aaeaeeaabeeeeeegeeeaaeaaaaaaaaeeaeeee./..........aaeeeeaabeeeeeebeeeeaaaaaaaaaaeaeaeee./..........aaeeeeaggaeeeeebeeeeaaaaaaaaaeaaeaee../..........aaeeeeagfaeeeefgeeeeeaaaaaaaaeaaaeae../..........aaeeeeabaaeeaefgeeeeeaaaaaaaaeaaaeee../.........eaaeeceabaaeaeegfeeeeeeaaaaaaaeaaaeee../.........aeaaecafgaeaeeebfeeeeeeeaaaaaeeaaeeee../.........aeeaecagfaaaeeebeeeeeeeeeaaaaeeaaeee.../........aaeeaeeabaaaeeeebeeeeeeeeeeaaaeeaeeee.../.......aaaeeaeeabaaeeeefgeeeeeeeeeeeaaeeaeee..../.......aaaeeeeaggaeeeeefgeeeeeeeeeeeeaaeaeee..../......aaaaeeeaabfaaeeeegfeeeeeecceeeeeaeeee...../......eeaaaceaabaaeeeaabeeeeeeeeceeeeeeeee....../.......eeeaeaafgaaeeaaabeeeeeeeecceeeeeece....../.......eeeaeeagaeeeeaafgeeeeeeeeeeceeeecee....../.....aaaaaeeeageeeaaaegfeeeeeaeeeeecccecee....../.....aaaeeeeaafeeaaaeebeeeeeaeeeeeecceece......./.....eeaaeeaaeaaaaaeefdeeeaaaeeeeecceeeee......./.....eaeeeeaaaaaaaeeegeeeaaaeeeeeeceeeeee......./.....aaeeeaaaaaaaeeeefaaaaaaeeeeeceeeeeee......./....aaaeeaaaaaaaeaaaaaaaaaaeeeaeeeeeeeee......../...aaeeeaaaaaaaaaaaaaaaaaeeeeeaeeeeeeeee......../...aeeeaaaaaaaaaaaaaaaaaaeeeeaeeeeeeeeec......../...eeaaeaaaaaaaaaaeeaaaaaeeeaaeeeeeeeee........./...eaeeeaaaaaaaaaeeaaaaaaaceaaeeeeeeeee........./...aeeeaaaaaaaaaeeaaaaaaaaeaaaeeeeeeeee........./..aaaaeaaaaaaaaaeaaaaaaaaaeeeeeaeeeeeee........./.eaaaeeaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeee........./..eaeeeaaaaaaaaaaaeeeeeeaaeeeeeeeeeeeee.........'
+    };
+
+    if (ANIM) startBuild();
+    function startBuild() {
+      const hero = $('#home'), stage = $('#stage'), canvas = $('#buildCanvas'), ctx = canvas.getContext('2d');
+      const img = stage.querySelector('.hero-photo img'), hint = $('.build-hint');
+      const copy = [...stage.querySelectorAll('.hero-copy > *')], course = [...stage.querySelectorAll('.course .brick')];
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const span = (p, a, b) => clamp((p - a) / (b - a));
+      const ease = (t) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      let seed = 7;
+      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+      // Gabungkan sel sewarna yang bersebelahan jadi balok 1 sampai 4 stud
+      const pieces = [];
+      MOSAIC.map.split('/').forEach((row, y) => {
+        for (let x = 0; x < row.length;) {
+          const c = row[x]; let n = 1;
+          if (c === '.') { x++; continue; }
+          const max = 1 + Math.floor(rnd() * 4);
+          while (n < max && row[x + n] === c) n++;
+          pieces.push({ x, y, n, c: c.charCodeAt(0) - 97, sx: rnd(), sy: rnd(), rot: (rnd() - .5) * 5, wait: rnd(), fall: rnd() });
+          x += n;
+        }
+      });
+
+      let W, H, V, cell, dpr, box, pinStart, pinLength, sprites = {};
+      function sprite(c, n) {
+        const key = c + '_' + n;
+        if (sprites[key]) return sprites[key];
+        const s = document.createElement('canvas'), k = Math.ceil(cell * dpr), g = s.getContext('2d');
+        s.width = k * n; s.height = k;
+        g.fillStyle = MOSAIC.colors[c]; g.fillRect(0, 0, s.width, k);
+        g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(0, 0, s.width, Math.max(1, k * .07));
+        g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(0, k * .92, s.width, k); g.fillRect(s.width - Math.max(1, k * .06), 0, k, k);
+        for (let i = 0; i < n; i++) {
+          const cx = (i + .5) * k, cy = k * .48;
+          g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.arc(cx, cy + k * .07, k * .3, 0, 7); g.fill();
+          g.fillStyle = MOSAIC.colors[c]; g.beginPath(); g.arc(cx, cy, k * .29, 0, 7); g.fill();
+          g.fillStyle = 'rgba(255,255,255,.17)'; g.beginPath(); g.arc(cx, cy, k * .29, 0, 7); g.fill();
+        }
+        return sprites[key] = s;
+      }
+
+      function measure() {
+        W = stage.clientWidth; H = stage.offsetHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+        const navH = $('.nav').offsetHeight;
+        V = Math.min(H, innerHeight - navH);        // bagian adegan yang terlihat saat di-pin
+        pinStart = hero.offsetTop - navH; pinLength = hero.offsetHeight - H;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        const s = stage.getBoundingClientRect(), r = img.getBoundingClientRect();
+        // Kotak gambar dengan object-fit: cover, rata atas
+        const w = Math.max(r.width, r.height / 1.5);
+        box = { x: r.left - s.left + (r.width - w) / 2, y: r.top - s.top, w, h: w * 1.5 };
+        cell = w / MOSAIC.cols; sprites = {};
+      }
+
+      function draw(p, load) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const move = ease(span(p, .6, .8));
+        // Dirakit besar di tengah, lalu bergeser ke posisi akhirnya
+        const big = Math.min(Math.max(1, V * .88 / box.h), W * .96 / box.w, 1.7);
+        const k = big + (1 - big) * move;
+        const visibleRows = Math.min(MOSAIC.rows, V * .88 / (cell * big));
+        const x0 = (W - box.w * big) / 2, y0 = V - visibleRows * cell * big;
+        const ox = x0 + (box.x - x0) * move, oy = y0 + (box.y - y0) * move;
+        const c = cell * k, bottom = V;
+
+        const sweep = span(p, .56, .74);            // gambar asli terbuka dari bawah ke atas
+        const line = visibleRows - sweep * (visibleRows + 14);
+        if (sweep > 0) {
+          ctx.save(); ctx.beginPath(); ctx.rect(0, oy + line * c, W, H * 2); ctx.clip();
+          ctx.drawImage(img, ox, oy, box.w * k, box.h * k); ctx.restore();
+        }
+        for (const b of pieces) {
+          if (b.y >= visibleRows) continue;
+          const gone = sweep > 0 ? clamp((b.y + 1 - line) / 14) : 0;
+          if (gone >= 1) continue;
+          const order = (1 - b.y / visibleRows) * .8 + b.wait * .2;
+          const t = ease(span(p, order * .34, .16 + order * .34));
+          const w = b.n * c, tx = ox + b.x * c + w / 2, ty = oy + b.y * c + c / 2;
+          // Tumpukan awal: lebih tinggi di tengah
+          const spread = (b.sx - .5) * 2, hill = (1 - spread * spread) * .3 + .05;
+          const sx = W / 2 + spread * W * .54, sy = bottom - b.sy * V * hill - c * .3;
+          const drop = (1 - clamp(load * 1.6 - b.wait * .6) ** 2) * -H * 1.1;
+          let x = sx + (tx - sx) * t, y = sy + (ty - sy) * t - Math.sin(t * Math.PI) * H * .1 * (.4 + b.fall) + drop * (1 - t);
+          let r = b.rot * (1 - t);
+          if (gone > 0) { y += gone * gone * H * .35; x += (b.fall - .5) * gone * 90; r += (b.fall - .5) * gone * 3; ctx.globalAlpha = 1 - gone; }
+          const co = Math.cos(r), si = Math.sin(r);
+          ctx.setTransform(dpr * co, dpr * si, -dpr * si, dpr * co, dpr * x, dpr * y);
+          ctx.drawImage(sprite(b.c, b.n), -w / 2, -c / 2, w + .4, c + .4);
+          ctx.globalAlpha = 1;
+        }
+
+        const hide = clamp(p / .1);
+        hint.style.opacity = 1 - hide; hint.style.transform = `translateY(${-hide * 60}px)`;
+        copy.forEach((el, i) => {
+          const t = 1 - (1 - span(p, .74 + i * .04, .86 + i * .04)) ** 3;
+          el.style.opacity = t; el.style.visibility = t ? '' : 'hidden';
+          el.style.transform = t < 1 ? `translateX(${(t - 1) * 90}px) rotate(${(t - 1) * 3}deg)` : '';
+        });
+        course.forEach((el, i) => {
+          const t = 1 - (1 - span(p, .6 + i * .04, .72 + i * .04)) ** 3;
+          el.style.opacity = t ? 1 : 0; el.style.transform = t < 1 ? `translateY(${(1 - t) * 115}%)` : '';
+        });
+      }
+
+      let cur = 0, running = false, born = performance.now();
+      const target = () => clamp((scrollY - pinStart) / pinLength);
+      function frame(now) {
+        const goal = target(), load = clamp((now - born) / 1000);
+        cur += (goal - cur) * .16;
+        if (Math.abs(goal - cur) < .0004) cur = goal;
+        draw(cur, load);
+        running = cur !== goal || load < 1;
+        if (running) requestAnimationFrame(frame);
+      }
+      function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+      function reset() { measure(); wake(); }
+
+      addEventListener('scroll', wake, { passive: true });
+      new ResizeObserver(reset).observe(stage);
+      addEventListener('resize', reset, { passive: true });
+      (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => {
+        measure(); born = performance.now(); cur = target(); wake();
+      });
+    }
   </script>
 </body>
 </html>
