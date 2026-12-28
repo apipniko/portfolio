@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Afif Niko Sarputra (Nickss) | Portfolio</title>
-  <meta name="description" content="Portfolio Afif Niko Sarputra (Nickss) — Full Stack Developer mahasiswa Universitas Teknologi Yogyakarta. Web development, Flutter, dan UI/UX." />
-  <meta name="theme-color" content="#ffcf1a" />
+  <meta name="description" content="Portfolio Afif Niko Sarputra (Nickss), mahasiswa Informatika di Universitas Teknologi Yogyakarta. Membuat aplikasi Android dengan Flutter dan website dengan Flask." />
+  <meta name="theme-color" content="#dfb64f" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preload" href="assets/rubik.woff2" as="font" type="font/woff2" crossorigin />
   <style>
@@ -15,14 +15,14 @@
     }
 
     :root {
-      --yellow: #ffcf1a;
-      --blue: #0a3dcb;   /* diambil dari hoodie di avatar */
-      --red: #cf1f28;
-      --green: #0b7a38;
+      --yellow: #dfb64f;
+      --blue: #2c4f97;   /* diambil dari hoodie di avatar */
+      --red: #a43d3b;
+      --green: #3b6d50;
       --ink: #1b2233;
       --muted: #535c70;
-      --plate: #e6eaf0;
-      --paper: #ffffff;
+      --plate: #dfe3ea;
+      --paper: #f5f6f8;
 
       --stud-w: 48px;
       --stud-h: 10px;
@@ -116,7 +116,7 @@
     }
 
     /* ===== HERO ===== */
-    .hero { --plate-top: #ffd53a; --plate-shade: #eebb00; position: relative; }
+    .hero { --plate-top: #e4be5e; --plate-shade: #cba23c; position: relative; }
     .stage { position: relative; overflow: hidden; background-color: var(--yellow); }
     #buildCanvas, .build-hint { display: none; }
     main section:focus { outline: none; }
@@ -130,7 +130,9 @@
       margin-left: -0.04em;
     }
     .hero-lead { max-width: 34ch; margin-top: 32px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; font-weight: 500; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
+    .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .text-link:hover { text-decoration-thickness: 4px; }
     .hero-photo { position: relative; min-height: 380px; }
     .hero-photo img {
       position: absolute; inset: auto 0 0; width: 100%; height: auto;
@@ -138,13 +140,15 @@
       object-fit: cover; object-position: 50% 0;
     }
 
-    .course { position: relative; display: grid; grid-template-columns: 5fr 4fr 6fr; }
+    .course { position: relative; display: grid; grid-template-columns: 5fr 4fr 5fr; }
     .course .brick {
-      display: flex; align-items: center; gap: 14px; min-height: 128px;
-      padding: 20px clamp(16px, 3vw, 40px) 24px; line-height: 1.25; font-weight: 500;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 128px;
+      padding: 20px clamp(16px, 3vw, 40px) 24px; line-height: 1.3; text-decoration: none;
     }
+    .course .brick:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+    .course .brick:focus-visible { outline-color: #fff; outline-offset: -7px; }
     .course .brick:first-child { padding-left: max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter))); }
-    .course strong { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .course strong { font-size: clamp(1.375rem, 2.3vw, 2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
 
     @media (max-width: 767px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -158,9 +162,10 @@
       .hero-on .hero-photo { height: auto; }
       .course { grid-template-columns: repeat(3, minmax(0, 1fr)); --stud-w: 32px; }
       .course .brick, .course .brick:first-child {
-        flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px;
-        min-height: 0; padding: 16px 12px 20px; font-size: .9375rem;
+        min-height: 76px; padding: 14px 12px 19px;
       }
+      .course strong { font-size: 1.0625rem; letter-spacing: -0.01em; }
+      .course span { display: none; }
       .course .brick:first-child { padding-left: var(--gutter); }
     }
 
@@ -188,21 +193,16 @@
     }
 
     /* Balok jatuh lalu mengunci, dan teks yang meluncur masuk */
-    .anim .drop, .anim .slide, .anim .ride { opacity: 0; }
+    .anim .drop, .anim .ride { opacity: 0; }
     .anim .ride.in { animation: ride .9s calc(var(--i, 0) * 110ms) cubic-bezier(.15, .8, .25, 1) backwards; opacity: 1; }
     @keyframes ride { from { opacity: 0; translate: -70vw 0; } }
     .anim .drop.in { animation: drop .6s calc(var(--i, 0) * 80ms) both; }
-    .anim .slide.in { animation: slide .6s cubic-bezier(.2, .9, .3, 1) both; }
     @keyframes drop {
       0% { opacity: 0; transform: translateY(-160px) rotate(var(--tilt, -3deg)); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
       25% { opacity: 1; }
       62% { transform: none; animation-timing-function: ease-out; }
       78% { transform: translateY(-9px); animation-timing-function: ease-in; }
       100% { opacity: 1; transform: none; }
-    }
-    @keyframes slide {
-      from { opacity: 0; transform: translateX(var(--from, -48px)) rotate(var(--turn, -1.5deg)); }
-      to { opacity: 1; transform: none; }
     }
     /* Kartu proyek miring mengikuti kursor. Sudutnya diisi lewat JS. */
     .anim .projects { perspective: 1100px; }
@@ -227,8 +227,6 @@
     .wall.playing { position: relative; z-index: 2; }
     .wall.playing .brick { touch-action: pan-y; /* geser vertikal tetap menggulir halaman di HP */ will-change: transform; box-shadow: inset 0 -5px rgb(0 0 0 / .16), inset 0 0 0 1px rgb(27 34 51 / .14); }
     .wall.playing .brick::before { display: block !important; }
-
-    .slide.from-right { --from: 48px; --turn: 1.5deg; }
 
     /* ===== PROYEK ===== */
     #projects { padding-top: clamp(56px, 6vw, 80px); }
@@ -265,8 +263,7 @@
     .project p { max-width: 48ch; margin-top: 14px; }
     .project:not(:has(img)) h3 { font-size: clamp(2rem, 4vw, 3.125rem); }
     .project:not(:has(img)) p { font-size: 1.25rem; margin-top: 20px; }
-    .project-tech { margin-top: auto; padding-top: 28px; font-weight: 600; }
-    .project-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-bottom: 5px; }
+    .project-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: auto; padding: 28px 0 5px; font-weight: 600; }
     .project-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
     .project { transition: translate .15s; }
     .project:hover { translate: 0 -6px; }
@@ -294,28 +291,29 @@
     #brickBtn { min-width: 190px; pointer-events: auto; }
     .skills { overflow-x: clip; }
     .skills .sec-head { position: relative; z-index: 3; pointer-events: none; }
-    .wall { --edge: #cfd6e1; }
     .wall-row { display: flex; }
     .wall-row > .brick { display: flex; align-items: center; min-height: 96px; padding: 16px 24px 21px; font-weight: 600; }
-    .wall-row > h3 { flex: 0 0 var(--w); font-size: 1.25rem; }
-    .wall-row > .skill {
-      --c: #f3f5f9; flex: var(--g) 1 0; gap: 14px; min-width: 0;
-      box-shadow: inset 0 -5px var(--edge), inset -2px 0 var(--edge);
-    }
-    .wall-row > .skill::before { background: var(--edge); }
-    .skill img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+    .wall { --edge: #cdd3de; }
+    .wall-row > .brick { box-shadow: inset 0 -5px var(--edge), inset -2px 0 var(--edge); }
+    .wall-row > .brick::before { background: var(--edge); }
+    .wall-row > h3 { --c: var(--plate); flex: 0 0 var(--w); font-size: 1.25rem; }
+    .wall-row > .skill { --c: #fff; flex: var(--g) 1 0; gap: 16px; min-width: 0; }
+    .skill img { flex: none; width: 40px; height: 40px; object-fit: contain; pointer-events: none; }
+    .skill strong { display: block; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; }
+    .skill span { display: block; margin-top: 2px; font-size: 1rem; font-weight: 400; line-height: 1.35; color: var(--muted); }
+    @media (max-width: 899px) { .wall-row > .skill { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; } }
     /* Tonjolan tertutup baris di atasnya, seperti balok yang benar-benar terpasang */
     .wall-row:not(:first-child) > .brick::before { display: none; }
     @media (max-width: 767px) {
       .wall-row { flex-wrap: wrap; }
-      .wall-row > h3 { flex-basis: 100%; min-height: 60px; }
+      .wall-row > h3.brick { flex-basis: 100%; min-height: 0; padding-block: 10px 15px; }
       .wall-row > .brick { padding-inline: 14px; }
-      .wall-row > .skill { flex-basis: calc(50% - 1px); min-height: 76px; gap: 10px; }
+      .wall-row > .skill { flex-basis: calc(50% - 1px); }
       .wall-row > .skill::before { display: none; }
     }
 
     /* ===== KONTAK ===== */
-    .contact { --plate-top: #1447db; --plate-shade: #0732ac; background-color: var(--blue); color: #fff; }
+    .contact { --plate-top: #3659a2; --plate-shade: #244383; background-color: var(--blue); color: #fff; }
     .contact :focus-visible { outline-color: var(--yellow); }
     .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px clamp(40px, 7vw, 104px); align-items: start; }
     .contact-copy { background: var(--blue); box-shadow: 0 0 24px 24px var(--blue); }
@@ -338,13 +336,6 @@
     .form-status.ok { color: var(--green); }
     .form-status.err { color: var(--red); }
     @media (max-width: 899px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
-
-    .to-top {
-      position: fixed; z-index: 40; right: 20px; bottom: 20px; --stud-w: 28px;
-      display: grid; place-items: center; width: 56px; height: 56px; padding-bottom: 4px;
-      visibility: hidden; opacity: 0; transform: translateY(24px); transition: .2s;
-    }
-    .to-top.show { visibility: visible; opacity: 1; transform: none; }
 
     footer { background: var(--ink); color: #fff; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
@@ -378,19 +369,19 @@
         <canvas id="buildCanvas" aria-hidden="true"></canvas>
         <div class="hero-copy">
           <h1>Afif Niko<br />Sarputra</h1>
-          <p class="hero-lead">Panggil saja Nickss. Full stack dan mobile developer, mahasiswa Informatika di Universitas Teknologi Yogyakarta, terbuka untuk kolaborasi.</p>
+          <p class="hero-lead">Panggil saja Nickss. Saya mahasiswa Informatika di Universitas Teknologi Yogyakarta yang membuat aplikasi Android dengan Flutter dan website dengan Flask.</p>
           <div class="hero-actions">
             <a href="#projects" class="btn c-blue">Lihat proyek</a>
-            <a href="#contact" class="btn c-ink">Hubungi saya</a>
+            <a href="#contact" class="text-link">Hubungi saya</a>
             <button type="button" class="btn c-paper" id="motionOn" hidden>Putar animasi</button>
           </div>
         </div>
-        <div class="hero-photo"><img src="avatar.png" width="1024" height="1536" alt="Ilustrasi Afif Niko Sarputra memakai topi hitam dan hoodie biru" /></div>
+        <div class="hero-photo"><img src="assets/avatar.webp" width="1024" height="1536" alt="Ilustrasi Afif Niko Sarputra memakai topi hitam dan hoodie biru" /></div>
       </div>
       <div class="course">
-        <div class="brick c-blue"><strong id="countProjects">4</strong> proyek di GitHub</div>
-        <div class="brick c-green"><strong>2+</strong> tahun pengalaman</div>
-        <div class="brick c-red"><strong id="countSkills">10</strong> teknologi dan alat</div>
+        <a class="brick c-blue" href="https://github.com/apipniko/Warung-Mbak-Upik" target="_blank" rel="noreferrer"><strong>Warung Mbak Upik</strong><span>Website menu untuk warung makan</span></a>
+        <a class="brick c-green" href="https://github.com/apipniko/aplikasi_portal" target="_blank" rel="noreferrer"><strong>Portal Akademik</strong><span>Aplikasi SD Muhammadiyah Tamantirto</span></a>
+        <a class="brick c-red" href="https://github.com/ibnudzkr16/project" target="_blank" rel="noreferrer"><strong>Kampus<wbr />Absen</strong><span>Absensi kuliah dengan verifikasi wajah</span></a>
       </div>
       <p class="build-hint" aria-hidden="true">Gulir untuk membuka laptop</p>
       </div>
@@ -398,8 +389,8 @@
 
     <section id="projects" class="section">
       <div class="wrap">
-        <div class="sec-head slide">
-          <h2>Proyek yang sudah dibangun</h2>
+        <div class="sec-head">
+          <h2>Proyek</h2>
           <div class="filters" id="projectFilters" role="group" aria-label="Saring proyek"></div>
         </div>
       </div>
@@ -410,21 +401,21 @@
     <section id="about" class="section about">
       <button type="button" class="car" id="car" aria-label="Gas mobil brick">
         <svg viewBox="0 0 120 58" width="120" height="58" aria-hidden="true">
-          <path fill="#cf1f28" d="M40 4h8V0h12v4h8V0h12v4h4v18H40z"/>
+          <path fill="#a43d3b" d="M40 4h8V0h12v4h8V0h12v4h4v18H40z"/>
           <path fill="#bfe0f5" d="M46 9h14v13H46zM65 9h14v13H65z"/>
-          <path fill="#cf1f28" d="M4 22h112v20H4z"/><path fill="#0003" d="M4 38h112v4H4z"/>
-          <path fill="#ffcf1a" d="M108 25h8v8h-8z"/><path fill="#1b2233" d="M0 36h8v6H0zM112 36h8v6h-8z"/>
+          <path fill="#a43d3b" d="M4 22h112v20H4z"/><path fill="#0003" d="M4 38h112v4H4z"/>
+          <path fill="#dfb64f" d="M108 25h8v8h-8z"/><path fill="#1b2233" d="M0 36h8v6H0zM112 36h8v6h-8z"/>
           <g class="wheel"><circle cx="30" cy="44" r="13" fill="#1b2233"/><path fill="#e6eaf0" d="M28 36h4v16h-4zM22 42h16v4H22z"/></g>
           <g class="wheel"><circle cx="90" cy="44" r="13" fill="#1b2233"/><path fill="#e6eaf0" d="M88 36h4v16h-4zM82 42h16v4H82z"/></g>
         </svg>
       </button>
       <div class="wrap about-grid">
-        <div class="about-text slide">
-          <h2>Tentang saya</h2>
-          <p>Saya Afif Niko Sarputra (Nickss), mahasiswa Universitas Teknologi Yogyakarta yang aktif membangun aplikasi web dan mobile. Fokus belajar dan mengembangkan proyek menggunakan HTML, CSS, JavaScript, dan Flutter.</p>
-          <p>Terbuka untuk kolaborasi proyek maupun freelance.</p>
+        <div class="about-text">
+          <h2>Dari otomotif ke Informatika</h2>
+          <p>Di SMK saya belajar Teknik Kendaraan Ringan, lalu sejak 2024 kuliah Informatika. Sekarang saya paling banyak mengerjakan Portal Akademik, aplikasi untuk siswa, guru, dan admin SD Muhammadiyah Tamantirto.</p>
+          <p>Di proyek tim, bagian saya antara lain pengenalan wajah, rekap absensi, dan halaman admin. Saya juga menerima proyek freelance.</p>
         </div>
-        <div class="slide from-right">
+        <div class="about-edu">
           <h3>Pendidikan</h3>
           <ul class="edu">
             <li><strong>Universitas Teknologi Yogyakarta</strong><span>S1 Informatika</span><span>2024 sampai sekarang</span></li>
@@ -436,7 +427,7 @@
 
     <section id="skills" class="section skills">
       <div class="wrap">
-        <div class="sec-head slide">
+        <div class="sec-head">
           <h2>Keahlian</h2>
           <button type="button" class="btn c-ink" id="brickBtn" hidden>Bongkar baloknya</button>
         </div>
@@ -446,9 +437,9 @@
 
     <section id="contact" class="section contact plate">
       <div class="wrap contact-grid">
-        <div class="contact-copy slide">
-          <h2>Ayo bangun sesuatu bersama</h2>
-          <p>Punya proyek menarik, peluang kolaborasi, atau sekadar ingin menyapa? Kirim pesan lewat form ini atau hubungi saya di media sosial.</p>
+        <div class="contact-copy">
+          <h2>Hubungi saya</h2>
+          <p>Untuk proyek freelance, kerja tim, atau pertanyaan soal proyek di atas, tulis di formulir ini. Pesannya masuk ke email saya.</p>
           <a class="contact-mail" href="mailto:afifniko2326@gmail.com">afifniko2326@gmail.com</a>
           <ul class="social">
             <li><a href="https://github.com/apipniko" target="_blank" rel="noreferrer"><img src="assets/icons/github.svg" alt="" />GitHub @apipniko</a></li>
@@ -458,7 +449,7 @@
         </div>
         <form id="contactForm" class="form brick drop" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="a9aceacb-63ee-401b-a4bd-94ab6409b87c" />
-          <input type="hidden" name="subject" value="Pesan Baru dari Portofolio!" />
+          <input type="hidden" name="subject" value="Pesan baru dari portofolio" />
           <input type="hidden" name="from_name" value="Portofolio Afif Niko Sarputra" />
           <div class="field">
             <label for="fName">Nama</label>
@@ -478,10 +469,6 @@
       </div>
     </section>
   </main>
-
-  <a href="#home" class="to-top brick c-yellow" id="toTop" aria-label="Kembali ke atas">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg>
-  </a>
 
   <footer>
     <div class="wrap">
@@ -512,7 +499,6 @@
       {
         title: 'Portal Akademik',
         category: 'Mobile',
-        year: '2026',
         desc: 'Portal belajar SD Muhammadiyah Tamantirto untuk siswa, guru, dan admin: jadwal, materi, tugas, nilai, dan pengumuman.',
         tech: ['Flutter', 'Dart', 'Supabase'],
         img: 'portal.webp', crop: 'left top',
@@ -522,8 +508,7 @@
       {
         title: 'Warung Mbak Upik',
         category: 'Web',
-        year: '2026',
-        desc: 'Website profil dan menu untuk UMKM lokal, lengkap dengan halaman admin untuk mengatur menu yang tampil.',
+        desc: 'Website menu untuk warung makan. Pemilik bisa mengatur menu yang tampil lewat halaman admin.',
         tech: ['Flask', 'Tailwind CSS', 'JavaScript'],
         img: 'warung.webp', crop: 'left top',
         alt: 'Halaman menu Warung Mbak Upik berisi foto, nama, dan harga masakan',
@@ -532,8 +517,7 @@
       {
         title: 'RAWAN',
         category: 'Mobile',
-        year: '2026',
-        desc: 'Proyek tim: aplikasi presensi karyawan dengan deteksi wajah dan lokasi, pengajuan cuti, serta laporan untuk HR.',
+        desc: 'Aplikasi presensi karyawan dengan wajah dan lokasi. Proyek tim, saya mengerjakan pengenalan wajah dan pengaturan lokasi kantor untuk HR.',
         tech: ['Flutter', 'Dart', 'SQLite'],
         img: 'rawan.webp',
         alt: 'Tiga layar desain RAWAN: beranda, riwayat presensi, dan pengajuan cuti',
@@ -542,8 +526,7 @@
       {
         title: 'Rekomendasi Mainan',
         category: 'Lainnya',
-        year: '2026',
-        desc: 'Proyek tim Rekayasa Perangkat Lunak: toko mainan yang menyarankan produk serupa dengan content-based filtering.',
+        desc: 'Toko mainan yang menyarankan produk serupa. Proyek tim Rekayasa Perangkat Lunak, saya memasang model rekomendasinya dan membuat halaman admin.',
         tech: ['Flask', 'MySQL', 'scikit-learn'],
         img: 'mainan.webp',
         alt: 'Beranda Toko Mainan Anak dengan kolom pencarian produk',
@@ -552,8 +535,7 @@
       {
         title: 'GreenGrowth',
         category: 'Web',
-        year: '2026',
-        desc: 'Proyek tim: platform lowongan kerja ramah lingkungan, dari artikel dan lamaran sampai laporan untuk admin.',
+        desc: 'Situs lowongan kerja di bidang lingkungan, dengan artikel, lamaran, dan laporan untuk admin. Proyek tim.',
         tech: ['Flask', 'MySQL', 'Tailwind CSS'],
         img: 'greengrowth.webp', crop: 'left top',
         alt: 'Beranda GreenGrowth dengan judul Green Jobs dan ilustrasi kota hijau',
@@ -562,21 +544,22 @@
       {
         title: 'KampusAbsen',
         category: 'Mobile',
-        year: '2026',
-        desc: 'Proyek tim: absensi kuliah dengan verifikasi wajah. Bagian saya antara lain rekap absensi untuk dosen, pembatasan akses per peran, dan pengamanan data wajah.',
+        desc: 'Absensi kuliah dengan verifikasi wajah. Proyek tim, saya mengerjakan rekap absensi untuk dosen, pembatasan akses per peran, dan pengamanan data wajah.',
         tech: ['Flutter', 'Laravel', 'FastAPI'],
         url: 'https://github.com/ibnudzkr16/project'
       }
     ];
     const CATEGORY_COLOR = { Web: 'c-blue', Mobile: 'c-green', Lainnya: 'c-yellow' };
 
-    // w: lebar balok label, g: lebar relatif tiap balok (supaya sambungannya tidak sejajar)
+    // w: lebar balok label, g: lebar relatif tiap balok (supaya sambungannya tidak sejajar).
+    // icon: nama file di assets/icons. Keterangan di balok diambil dari "tech" di PROJECTS. Isi "note" kalau mau menulis sendiri.
     const SKILLS = [
-      { group: 'Web', color: 'c-blue', w: '20%', items: [['HTML5', 'html5', 3], ['CSS3', 'css3', 3], ['JavaScript', 'javascript', 4]] },
-      { group: 'Mobile', color: 'c-green', w: '27%', items: [['Flutter', 'flutter', 5], ['Dart', 'dart', 4]] },
-      { group: 'Desain', color: 'c-yellow', w: '20%', items: [['Figma', 'figma', 4], ['UI/UX Design', 'uiux', 5]] },
-      { group: 'Alat kerja', color: 'c-red', w: '27%', items: [['Git', 'git', 2], ['GitHub', 'github', 3], ['VS Code', 'vscode', 3]] }
+      { group: 'Mobile', w: '15%', items: [{ name: 'Flutter', icon: 'flutter', g: 5 }, { name: 'Dart', icon: 'dart', g: 4 }] },
+      { group: 'Web', w: '19%', items: [{ name: 'Flask', icon: 'flask', g: 5 }, { name: 'Tailwind CSS', icon: 'tailwindcss', g: 4 }, { name: 'JavaScript', icon: 'javascript', g: 4 }] },
+      { group: 'Data', w: '15%', items: [{ name: 'Supabase', icon: 'supabase', g: 4 }, { name: 'MySQL', icon: 'mysql', g: 5 }, { name: 'SQLite', icon: 'sqlite', g: 3 }] },
+      { group: 'Alat', w: '19%', items: [{ name: 'Figma', icon: 'figma', g: 4, note: 'Desain tampilan' }, { name: 'Git', icon: 'git', g: 4, note: 'Riwayat kode' }, { name: 'GitHub', icon: 'github', g: 4, note: 'Semua proyek di atas' }] }
     ];
+    const usedIn = (tech) => PROJECTS.filter(p => p.tech.includes(tech)).map(p => p.title).join(', ');
 
     const $ = (s) => document.querySelector(s);
 
@@ -589,7 +572,7 @@
     }), { threshold: 0.15 });
     function observeReveals() {
       if (!ANIM) return;
-      document.querySelectorAll('.slide:not(.in), .drop:not(.in):not(.wall .drop), #skillsWall, #projectsGrid').forEach(el => io.observe(el));
+      document.querySelectorAll('.drop:not(.in):not(.wall .drop), #skillsWall, #projectsGrid').forEach(el => io.observe(el));
     }
 
     // --- Proyek ---
@@ -602,8 +585,7 @@
           ${p.img ? `<img src="assets/projects/${p.img}" alt="${p.alt}" decoding="async"${p.crop ? ` style="object-position:${p.crop}"` : ''} />` : ''}
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
-          <div class="project-tech">${p.tech.join(', ')}</div>
-          <div class="project-foot"><span>${p.category}, ${p.year}</span><span class="project-link">Lihat di GitHub</span></div>
+          <div class="project-foot"><span>${p.tech.join(', ')}</span><span class="project-link">Lihat di GitHub</span></div>
         </a>`).join('');
       // Daftar pendek digandakan supaya deretannya tetap penuh saat berputar
       const room = innerWidth + grid.firstElementChild.offsetWidth * 1.3;
@@ -626,12 +608,10 @@
     // --- Keahlian ---
     $('#skillsWall').innerHTML = SKILLS.map((r, row) => `
       <div class="wall-row">
-        <h3 class="brick drop ${r.color}" style="--w:${r.w};--i:${(SKILLS.length - 1 - row) * 3}">${r.group}</h3>
-        ${r.items.map(([name, icon, g], n) => `<div class="skill brick drop" style="--g:${g};--i:${(SKILLS.length - 1 - row) * 3 + n + 1}"><img src="assets/icons/${icon}.svg" alt="" />${name}</div>`).join('')}
+        <h3 class="brick drop" style="--w:${r.w};--i:${(SKILLS.length - 1 - row) * 3}">${r.group}</h3>
+        ${r.items.map((k, n) => `<div class="skill brick drop" style="--g:${k.g};--i:${(SKILLS.length - 1 - row) * 3 + n + 1}"><img src="assets/icons/${k.icon}.svg" width="40" height="40" alt="" draggable="false" /><div><strong>${k.name}</strong><span>${k.note || usedIn(k.name)}</span></div></div>`).join('')}
       </div>`).join('');
 
-    $('#countProjects').textContent = PROJECTS.length;
-    $('#countSkills').textContent = SKILLS.reduce((n, r) => n + r.items.length, 0);
     $('#motionOn').hidden = ANIM;
     $('#motionOff').hidden = !(REDUCED && optedIn);
     $('#motionOn').addEventListener('click', () => setMotion(true));
@@ -692,10 +672,9 @@
     updateActiveNav();
 
     // --- Tombol ke atas dan mobil yang melaju mengikuti scroll ---
-    const car = $('#car'), about = $('#about'), toTop = $('#toTop');
+    const car = $('#car'), about = $('#about');
     let boost = 0;
     function onScroll() {
-      toTop.classList.toggle('show', scrollY > innerHeight * (ANIM ? 3.4 : 1));
       const top = about.getBoundingClientRect().top;
       if (!ANIM || top < -80 || top > innerHeight + 80) return;
       const x = (1 - top / innerHeight) * (innerWidth + 160) * 0.9 - 130 + boost;
@@ -876,10 +855,10 @@
     }, { rootMargin: '600px' }).observe($('#skills'));
 
     // --- Hero: laptop terbuka, kodenya keluar jadi balok dan tersusun jadi potret. Semua mengikuti scroll ---
-    // Peta warna dibuat dari avatar.png. Kalau avatar diganti, peta ini perlu dibuat ulang.
+    // Peta warna dibuat dari assets/avatar.webp (avatar.png yang warnanya diredupkan). Kalau avatar diganti, peta ini perlu dibuat ulang.
     const MOSAIC = {
       cols: 48, rows: 72,
-      colors: ['#0739b9', '#b6b8cb', '#1c1e2c', '#6e6684', '#022786', '#425aa1', '#838fbb', '#996152', '#f6c3ac', '#372422', '#e19e88', '#bd7f6e', '#6e463d'],
+      colors: ['#1a3885', '#b7b8c4', '#1d1e27', '#6c687a', '#102760', '#4c5a85', '#888faa', '#87655c', '#e5c7b9', '#312624', '#cba396', '#a9847a', '#614944'],
       map: '................................................/................................................/...................ccc........................../................cccccccc......................../..............cccccccccccc....................../.............cccccccccccccc...................../............cccccccccccccccc..................../............ccccccccccccccccc.................../...........cccccccccccccccccc.................../...........cccccccccccccccccc.................../...........cccccccjcjcccccccc.................../.........ccccccmhlllhhmjccccc.................../........cccccjhhlllmjmlkmcjhl.................../.......ccccccjhllmjjmmkkljmhkl................../.......ccccccchlkmhdcmkikmlhkh................../.......cccccccjjmklhliiikkllmc................../..............jdmkkiiiiikklmc.................../...............llkkkiiiikkllc.................../...............klkhliiikkkhlj.................../...............hhmhiiiikkkhlhceeaa............../..............hlllhhhlikkmlklceeeaa............./............lliklllhhiikmmkklhcccaaaa.aaa......./...........klhiiikkklkimmlkkklheeaaaaaaaaaaa..../...........klhhiiiiiiihmlkkkkleeaeeaaaaeeeaa..../...........klhh.iiiiiiillkkkleeaeaaaaeeaaaeee.../............khh..kiiiiiillkdeeaeaaaeeeaaaaaae.../............ll....lkiiicccdeeeeeaaeceaaaaaaaa.../.............l....aeklccccceeeeeeceeaaaaaaaaae../..................aecccdccceeeeeceeaaaaaaaaaae../.................aaeecclllhgeeeeeeaaaaaaaaaaae../.................aaeechiiiileeeeeeaaaaaaaaaaae../...............eaaeeffdiiiiifeeeeeeaaaaaaaaaee../..............aaaaeedfekiiiikeeeeeeaaeaaaaaaeee./.............eaaaaeegceliiiiigeeeeeaeaaaaaaeeee./.............aaaaaaebeefiiiigaaeeeaeeaaaaaeeeee./............aaaeaaafgeeekiigaaaaeeeeaaaaaeeeeee./............aaaeaaaffeefdidaaaaaaeeaaaaaaaeeeee./............aaaeaaagfggfgdaaaaaaaeaaaeeeeaaaeee./............aeaeaaabebgggeaaaaaaaaaaeeeeeeeaaee./...........aaeaeaaabebbgeeeaaaaaaaaaaaaaaaeeaee./...........aaeeeaafgebbgeeeeaaaaaaaaaaaaaaaaaae./...........aaaeeaagffbfbfeeeaaaaeaaaaeeaaeeeeee./...........aaaeeaabffgffefeeeaaeeaaaaaaeeaaeeee./..........aaeaeeaabeeeeeegeeeaaeaaaaaaaaeeaeeee./..........aaeeeeaabeeeeeebeeeeaaaaaaaaaaeaeaeee./..........aaeeeeaggaeeeeebeeeeaaaaaaaaaeaaeaee../..........aaeeeeagfaeeeefgeeeeeaaaaaaaaeaaaeae../..........aaeeeeabaaeeaefgeeeeeaaaaaaaaeaaaeee../.........eaaeeceabaaeaeegfeeeeeeaaaaaaaeaaaeee../.........aeaaecafgaeaeeebfeeeeeeeaaaaaeeaaeeee../.........aeeaecagfaaaeeebeeeeeeeeeaaaaeeaaeee.../........aaeeaeeabaaaeeeebeeeeeeeeeeaaaeeaeeee.../.......aaaeeaeeabaaeeeefgeeeeeeeeeeeaaeeaeee..../.......aaaeeeeaggaeeeeefgeeeeeeeeeeeeaaeaeee..../......aaaaeeeaabfaaeeeegfeeeeeecceeeeeaeeee...../......eeaaaceaabaaeeeaabeeeeeeeeceeeeeeeee....../.......eeeaeaafgaaeeaaabeeeeeeeecceeeeeece....../.......eeeaeeagaeeeeaafgeeeeeeeeeeceeeecee....../.....aaaaaeeeageeeaaaegfeeeeeaeeeeecccecee....../.....aaaeeeeaafeeaaaeebeeeeeaeeeeeecceece......./.....eeaaeeaaeaaaaaeefdeeeaaaeeeeecceeeee......./.....eaeeeeaaaaaaaeeegeeeaaaeeeeeeceeeeee......./.....aaeeeaaaaaaaeeeefaaaaaaeeeeeceeeeeee......./....aaaeeaaaaaaaeaaaaaaaaaaeeeaeeeeeeeee......../...aaeeeaaaaaaaaaaaaaaaaaeeeeeaeeeeeeeee......../...aeeeaaaaaaaaaaaaaaaaaaeeeeaeeeeeeeeec......../...eeaaeaaaaaaaaaaeeaaaaaeeeaaeeeeeeeee........./...eaeeeaaaaaaaaaeeaaaaaaaceaaeeeeeeeee........./...aeeeaaaaaaaaaeeaaaaaaaaeaaaeeeeeeeee........./..aaaaeaaaaaaaaaeaaaaaaaaaeeeeeaeeeeeee........./.eaaaeeaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeee........./..eaeeeaaaaaaaaaaaeeeeeeaaeeeeeeeeeeeee.........'
     };
 
@@ -967,7 +946,7 @@
 
       // Versi 2D: laptop terbuka, baris kode menyala, lalu pecah jadi balok. GO = saat balok mulai keluar
       const GO = .24, BARS = [[0, .42], [.08, .52], [.08, .5], [.08, .46], [.08, .66], [0, .1], [0, .36]];
-      const TINT = ['#8fb4ff', '#5fd38a', '#ffcf1a', '#5fd38a', '#ffcf1a', '#ffffff', '#ff8a8f'];
+      const TINT = ['#93abdc', '#7dbd95', '#dfb64f', '#7dbd95', '#dfb64f', '#e8ebf1', '#dc9291'];
       let lap;
       function drawLaptop(p, load) {
         const out = ease(span(p, .46, .58)); if (out >= 1) return;

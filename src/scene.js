@@ -13,10 +13,10 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 const span = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (t) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 const mix = (a, b, t) => a + (b - a) * t;
-const YELLOW = '#ffcf1a', FOV = 32, GO = .27;   // GO = saat kode mulai keluar dari layar
+const YELLOW = '#dfb64f', FOV = 32, GO = .27;   // GO = saat kode mulai keluar dari layar
 
 // Kode di layar: [indentasi, [warna, teks], ...]
-const K = '#8fb4ff', T = '#ffffff', S = '#ffcf1a', G = '#5fd38a', R = '#ff8a8f';
+const K = '#93abdc', T = '#e8ebf1', S = '#dfb64f', G = '#7dbd95', R = '#dc9291';
 const CODE = [
   [0, [K, 'const '], [T, 'afif = {']],
   [1, [G, 'nama'], [T, ': '], [S, "'Afif Niko Sarputra'"], [T, ',']],
@@ -72,7 +72,7 @@ function create(canvas, all, mosaic) {
   shade.rotation.x = -Math.PI / 2; shade.receiveShadow = true; ground.add(shade);
   const spots = [];
   for (let x = -153; x <= 153; x += 9) for (let z = -147; z <= 141; z += 9) if (!(Math.abs(x) < 38 && z > -50 && z < 4)) spots.push([x, z]);
-  const studs = new InstancedMesh(new CylinderGeometry(2.6, 2.6, 1, 22), new MeshStandardMaterial({ color: '#f5b400', roughness: .75 }), spots.length);
+  const studs = new InstancedMesh(new CylinderGeometry(2.6, 2.6, 1, 22), new MeshStandardMaterial({ color: '#c49a42', roughness: .75 }), spots.length);
   const m = new Matrix4();
   spots.forEach(([x, z], i) => studs.setMatrixAt(i, m.makeTranslation(x, .4, z)));
   studs.receiveShadow = true; ground.add(studs);
@@ -81,7 +81,7 @@ function create(canvas, all, mosaic) {
     const b = new Mesh(new RoundedBoxGeometry(w, h, d, 2, r), mat); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; parent.add(b); return b;
   };
   const cyl = (parent, r, h, x, y, z, mat, seg = 24) => { const s = new Mesh(new CylinderGeometry(r, r, h, seg), mat); s.position.set(x, y, z); s.castShadow = s.receiveShadow = true; parent.add(s); return s; };
-  const red = plastic('#cf1f28'), shell = plastic('#aab4c4'), ink = plastic('#1b2233'), gold = plastic(YELLOW);
+  const red = plastic('#a43d3b'), shell = plastic('#aab4c4'), ink = plastic('#1b2233'), gold = plastic(YELLOW);
 
   // ---- Laptop: engsel di belakang, layar di sisi dalam tutup ----
   const laptop = new Group(); ground.add(laptop);
@@ -90,7 +90,7 @@ function create(canvas, all, mosaic) {
   const KEYS = []; const keyGeo = new RoundedBoxGeometry(3.5, 1, 3.5, 1, .25);
   for (let r = 0; r < 4; r++) for (let c = 0; c < 13; c++) KEYS.push([(c - 6) * 4.25, -35.4 + r * 4.6]);
   const keys = new InstancedMesh(keyGeo, plastic('#ffffff'), KEYS.length); keys.castShadow = keys.receiveShadow = true; laptop.add(keys);
-  KEYS.forEach((k, i) => keys.setColorAt(i, new Color(i === 38 ? '#cf1f28' : i === 0 ? YELLOW : '#3b4356')));
+  KEYS.forEach((k, i) => keys.setColorAt(i, new Color(i === 38 ? '#a43d3b' : i === 0 ? YELLOW : '#3b4356')));
   const lid = new Group(); lid.position.set(0, 4.6, -42.4); laptop.add(lid);
   box(lid, 64, 1.8, 42, 0, .2, 21, shell, .6);
   for (const x of [-20, 20]) { const h = cyl(laptop, 1.3, 9, x, 4, -42.6, ink); h.rotation.z = Math.PI / 2; }
