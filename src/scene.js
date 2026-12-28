@@ -51,13 +51,16 @@ function create(canvas, all, mosaic) {
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, failIfMajorPerformanceCaveat: !window.__force3d, powerPreference: 'high-performance' });
   } catch { return null; }
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
+  // HP memakai resolusi dan bayangan lebih kecil supaya memori grafisnya cukup
+  const phone = matchMedia('(pointer: coarse)').matches, SHARP = phone ? 1.5 : 2;
+  let broken = false; renderer.debug.onShaderError = () => { broken = true; };
   const scene = new Scene(), camera = new PerspectiveCamera(FOV, 1, 1, 900), yellow = new Color(YELLOW);
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .28;
   scene.add(new HemisphereLight('#ffffff', '#e8b84a', .95));
   const sun = new DirectionalLight('#fff8ea', 2.55);
   sun.position.set(-45, 95, 70); sun.target.position.set(8, 0, 0); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05;
+  sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05;
   Object.assign(sun.shadow.camera, { left: -85, right: 85, top: 80, bottom: -60, near: 1, far: 260 });
   scene.add(sun, sun.target);
 
@@ -148,7 +151,7 @@ function create(canvas, all, mosaic) {
   let W, H, V, cb, aspectK, visible, lowPower = false;
   function resize(view) {
     ({ W, H, V, cb, visible } = view);
-    renderer.setPixelRatio(lowPower ? 1 : Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(lowPower ? 1 : Math.min(devicePixelRatio || 1, SHARP)); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     aspectK = Math.max(1, 1.25 / (W / V));
   }
@@ -224,9 +227,10 @@ function create(canvas, all, mosaic) {
     for (const q of meshes) q.instanceMatrix.needsUpdate = true;
     for (const q of meshes) q.visible = !done;
     renderer.render(scene, camera);
+    if (broken) throw new Error('shader');
   }
   // Perangkat lambat: turunkan resolusi dan matikan bayangan
   function relax() { if (lowPower || window.__force3d) return; lowPower = true; renderer.shadowMap.enabled = false; sun.castShadow = false; done = false; renderer.setPixelRatio(1); renderer.setSize(W, H, false); }
-  return { resize, render, relax, redraw() { done = false; } };
+  return { resize, render, relax, redraw() { done = false; }, dispose() { renderer.dispose(); pmrem.dispose(); } };
 }
 window.BrickScene = { create };

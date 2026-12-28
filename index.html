@@ -149,13 +149,13 @@
     @media (max-width: 767px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .hero-copy { padding-block: 40px 0; }
-      .anim .hero-grid { grid-template-rows: auto 1fr; }
-      .anim .hero-copy { padding-block: 24px 0; }
+      .hero-on .hero-grid { grid-template-rows: auto 1fr; }
+      .hero-on .hero-copy { padding-block: 24px 0; }
       .hero h1 { font-size: clamp(3rem, min(19.5vw, 12svh), 9rem); }
       .hero-lead { margin-top: 24px; }
       .hero-actions { margin-top: 24px; }
       .hero-photo { height: min(100vw, 460px); }
-      .anim .hero-photo { height: auto; }
+      .hero-on .hero-photo { height: auto; }
       .course { grid-template-columns: repeat(3, minmax(0, 1fr)); --stud-w: 32px; }
       .course .brick, .course .brick:first-child {
         flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px;
@@ -165,23 +165,24 @@
     }
 
     /* Adegan hero: aktif lewat JS (html.anim), jadi tanpa JS halaman tetap utuh */
-    .anim .hero::after { content: ''; display: block; height: 320svh; } /* panjang adegan */
-    .anim .stage {
+    .hero-on .hero::after { content: ''; display: block; height: 320svh; } /* panjang adegan */
+    .hero-on .stage {
       position: sticky; top: var(--nav-h);
       display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h));
     }
     @media (max-height: 760px) {
-      .anim .hero-lead, .anim .hero-actions { margin-top: 20px; }
-      .anim .course .brick { min-height: 92px; }
+      .hero-on .hero-lead, .hero-on .hero-actions { margin-top: 20px; }
+      .hero-on .course .brick { min-height: 92px; }
     }
-    .anim .hero-grid { flex: 1; min-height: 0; }
-    .anim .hero-copy { position: relative; z-index: 2; padding-block: 28px; }
-    .anim .hero-photo { min-height: 200px; }
-    .anim .hero-photo img { visibility: hidden; transform-origin: 0 0; }
-    .anim #buildCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .anim .course { z-index: 1; }
-    .anim .course .brick, .anim .hero-copy > * { will-change: transform; }
-    .anim .build-hint {
+    .hero-on .hero-grid { flex: 1; min-height: 0; }
+    .hero-on .hero-copy { position: relative; z-index: 2; padding-block: 28px; }
+    .hero-on .hero-photo { min-height: 200px; }
+    .hero-on .stage:not(.ready) :is(.hero-copy, .course) { visibility: hidden; }   /* sampai gambar pertama tampil */
+    .hero-on .hero-photo img { visibility: hidden; transform-origin: 0 0; }
+    .hero-on #buildCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero-on .course { z-index: 1; }
+    .hero-on .course .brick, .hero-on .hero-copy > * { will-change: transform; }
+    .hero-on .build-hint {
       display: block; position: absolute; z-index: 3; left: 50%; top: 9%; translate: -50% 0; white-space: nowrap;
       font-size: clamp(1.5rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
     }
@@ -518,6 +519,7 @@
       location.reload();
     }
     document.documentElement.classList.toggle('anim', ANIM);
+    document.documentElement.classList.toggle('hero-on', ANIM);
 
     // Tambah proyek atau keahlian cukup di dua daftar ini.
     // category: Web | Mobile | Lainnya. img: file di assets/projects (boleh dikosongkan).
@@ -612,7 +614,7 @@
       const grid = $('#projectsGrid');
       grid.innerHTML = list.map((p, i) => `
         <a class="project brick ride ${CATEGORY_COLOR[p.category]}" style="--i:${i}" draggable="false" href="${p.url}" target="_blank" rel="noreferrer">
-          ${p.img ? `<img src="assets/projects/${p.img}" alt="${p.alt}" loading="lazy"${p.crop ? ` style="object-position:${p.crop}"` : ''} />` : ''}
+          ${p.img ? `<img src="assets/projects/${p.img}" alt="${p.alt}" decoding="async"${p.crop ? ` style="object-position:${p.crop}"` : ''} />` : ''}
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
           <div class="project-tech">${p.tech.join(', ')}</div>
@@ -915,11 +917,32 @@
     // Adegan 3D dimuat hanya bila animasi aktif. Tanpa WebGL, versi 2D di bawah yang dipakai.
     if (ANIM) {
       const s = document.createElement('script');
-      s.src = 'assets/scene.js'; s.onload = s.onerror = startBuild;
+      let begun = false;
+      const begin = () => { if (!begun) { begun = true; startBuild(true); } };
+      s.src = 'assets/scene.js'; s.onload = s.onerror = begin;
+      setTimeout(begin, 4000);                       // koneksi lambat: jangan menunggu, pakai versi 2D
       document.head.append(s);
     }
-    function startBuild() {
-      const hero = $('#home'), stage = $('#stage'), canvas = $('#buildCanvas');
+    // Urutan cadangan: 3D, lalu 2D, lalu hero diam. Foto dan nama selalu tampil.
+    let endBuild = null;
+    function startBuild(try3d) {
+      endBuild?.();
+      try { runBuild(try3d); } catch (err) { console.warn('Adegan hero gagal:', err); try3d ? startBuild(false) : showStill(); }
+    }
+    function showStill() {
+      endBuild?.();
+      document.documentElement.classList.remove('hero-on');
+      document.querySelectorAll('.hero-photo img, .hero-copy > *, .course .brick, .build-hint').forEach(el => el.removeAttribute('style'));
+      updateActiveNav();
+    }
+    function runBuild(try3d) {
+      const hero = $('#home'), stage = $('#stage'), canvas = $('#buildCanvas').cloneNode();
+      $('#buildCanvas').replaceWith(canvas);          // kanvas baru, karena satu kanvas tidak bisa berganti dari 3D ke 2D
+      const life = new AbortController(), on = { passive: true, signal: life.signal };
+      let dead = false, sizer;
+      endBuild = () => { dead = true; life.abort(); sizer?.disconnect(); scene?.dispose(); endBuild = null; };
+      const fail = () => { if (!dead) scene ? startBuild(false) : showStill(); };
+      let scene = null;
       const img = stage.querySelector('.hero-photo img'), hint = $('.build-hint');
       const copy = [...stage.querySelectorAll('.hero-copy > *')], course = [...stage.querySelectorAll('.course .brick')];
       const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -941,7 +964,9 @@
         }
       });
 
-      const scene = window.BrickScene ? BrickScene.create(canvas, all, MOSAIC) : null;
+      img.removeAttribute('style');
+      scene = try3d && window.BrickScene ? BrickScene.create(canvas, all, MOSAIC) : null;
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(); }, { signal: life.signal });
       const ctx = scene ? null : canvas.getContext('2d');
       const photo = stage.querySelector('.hero-photo');
       stage.classList.toggle('is-3d', !!scene);
@@ -1073,6 +1098,7 @@
       let cur = 0, last = 0, slow = 16, running = false, born = performance.now();
       const target = () => clamp((scrollY - pinStart) / pinLength);
       function frame(now) {
+        if (dead) return;
         const goal = target(), load = clamp((now - born) / 1300);
         // Berdasarkan waktu, jadi sama halusnya di layar 60 Hz maupun 144 Hz
         const dt = last ? Math.min(400, now - last) : 16, k = 1 - Math.exp(-dt / 220);
@@ -1082,21 +1108,23 @@
         last = now;
         cur += (goal - cur) * (1 - Math.exp(-dt / 95));
         if (Math.abs(goal - cur) < .0004) cur = goal;
-        draw(cur, load);
+        try { draw(cur, load); } catch (err) { console.warn('Adegan hero gagal:', err); return fail(); }
+        stage.classList.add('ready');
         running = cur !== goal || load < 1 || (scene && cur < .62 && Math.hypot(px - mx, py - my) > .004);
         if (running) requestAnimationFrame(frame); else last = 0;
       }
       function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
-      function reset() { measure(); wake(); }
+      function reset() { if (dead) return; try { measure(); wake(); } catch (err) { console.warn('Adegan hero gagal:', err); fail(); } }
 
-      addEventListener('scroll', wake, { passive: true });
+      addEventListener('scroll', wake, on);
       if (scene && matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => {
         px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; if (cur < .62) wake();
-      }, { passive: true });
-      new ResizeObserver(reset).observe(stage);
-      addEventListener('resize', reset, { passive: true });
+      }, on);
+      sizer = new ResizeObserver(reset); sizer.observe(stage);
+      addEventListener('resize', reset, on);
       (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => {
-        measure(); born = performance.now(); cur = target(); wake();
+        if (dead) return;
+        reset(); born = performance.now(); cur = target();
       });
     }
   </script>
