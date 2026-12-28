@@ -41,6 +41,7 @@
     button, input, textarea { font: inherit; color: inherit; }
     img { display: block; max-width: 100%; }
     ul { list-style: none; }
+    [hidden] { display: none !important; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
     /* Lebar konten. Padding vertikal diatur di section, bukan di sini. */
@@ -66,6 +67,7 @@
     .c-red   { --c: var(--red);   color: #fff; }
     .c-green { --c: var(--green); color: #fff; }
     .c-yellow { --c: var(--yellow); }
+    .c-paper { --c: #fff; }
     .c-ink { --c: var(--ink); color: #fff; }
 
     /* Baseplate: tonjolan dilihat dari atas */
@@ -117,6 +119,7 @@
     .hero { --plate-top: #ffd53a; --plate-shade: #eebb00; position: relative; }
     .stage { position: relative; overflow: hidden; background-color: var(--yellow); }
     #buildCanvas, .build-hint { display: none; }
+    main section:focus { outline: none; }
     .hero-grid {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 32px;
       min-height: min(calc(100svh - var(--nav-h) - 128px), 720px);
@@ -162,7 +165,7 @@
     }
 
     /* Adegan hero: aktif lewat JS (html.anim), jadi tanpa JS halaman tetap utuh */
-    .anim .hero::after { content: ''; display: block; height: 220svh; } /* panjang adegan */
+    .anim .hero::after { content: ''; display: block; height: 320svh; } /* panjang adegan */
     .anim .stage {
       position: sticky; top: var(--nav-h);
       display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h));
@@ -174,13 +177,13 @@
     .anim .hero-grid { flex: 1; min-height: 0; }
     .anim .hero-copy { position: relative; z-index: 2; padding-block: 28px; }
     .anim .hero-photo { min-height: 200px; }
-    .anim .hero-photo img { visibility: hidden; }
-    .anim #buildCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .anim .hero-photo img { visibility: hidden; transform-origin: 0 0; }
+    .anim #buildCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .anim .course { z-index: 1; }
     .anim .course .brick, .anim .hero-copy > * { will-change: transform; }
     .anim .build-hint {
-      display: block; position: absolute; z-index: 3; left: 50%; top: 22%; translate: -50% 0; white-space: nowrap;
-      font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
+      display: block; position: absolute; z-index: 3; left: 50%; top: 9%; translate: -50% 0; white-space: nowrap;
+      font-size: clamp(1.5rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
     }
 
     /* Balok jatuh lalu mengunci, dan teks yang meluncur masuk */
@@ -198,6 +201,30 @@
       from { opacity: 0; transform: translateX(var(--from, -48px)) rotate(var(--turn, -1.5deg)); }
       to { opacity: 1; transform: none; }
     }
+    /* Kartu proyek miring mengikuti kursor. Sudutnya diisi lewat JS. */
+    .anim .projects { perspective: 1100px; }
+    .anim .project { transition: translate .15s, rotate .25s ease-out; }
+    .anim .project.tilting { transition: translate .15s, rotate .06s linear; z-index: 2; }
+    .project::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .2s; pointer-events: none;
+      background: radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .28), transparent);
+    }
+    .project.tilting::after { opacity: 1; }
+
+    /* Transisi antar bagian: barisan brick menutup layar lalu membuka lagi */
+    .shutter { position: fixed; inset: 0; z-index: 60; overflow: hidden; display: flex; flex-direction: column; --stud-w: 40px; }
+    .shutter > div { flex: 1; display: flex; transform: translateX(-101%); }
+    .shutter > div:nth-child(even) { transform: translateX(101%); }
+    .shutter .brick { flex: var(--g) 1 0; border-radius: 0; }
+
+    /* Balok keahlian lepas */
+    .anim .wall .brick { user-select: none; }
+    .anim .wall .loose { animation: none; opacity: 1; }
+    @media (hover: hover) { .anim .wall .brick { cursor: grab; } .anim .wall .held { cursor: grabbing; } }
+    .wall.playing { position: relative; z-index: 2; }
+    .wall.playing .brick { touch-action: pan-y; /* geser vertikal tetap menggulir halaman di HP */ will-change: transform; box-shadow: inset 0 -5px rgb(0 0 0 / .16), inset 0 0 0 1px rgb(27 34 51 / .14); }
+    .wall.playing .brick::before { display: block !important; }
+
     .slide.from-right { --from: 48px; --turn: 1.5deg; }
 
     /* ===== PROYEK ===== */
@@ -247,7 +274,10 @@
     @media (max-width: 899px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
 
     /* ===== KEAHLIAN: dinding balok, satu baris per bidang ===== */
-    .skills h2 { margin-bottom: 56px; }
+    .skills .sec-head { margin-bottom: 56px; }
+    #brickBtn { min-width: 190px; pointer-events: auto; }
+    .skills { overflow-x: clip; }
+    .skills .sec-head { position: relative; z-index: 3; pointer-events: none; }
     .wall { --edge: #cfd6e1; }
     .wall-row { display: flex; }
     .wall-row > .brick { display: flex; align-items: center; min-height: 96px; padding: 16px 24px 21px; font-weight: 600; }
@@ -303,6 +333,9 @@
     footer { background: var(--ink); color: #fff; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 28px; }
 
+    .motion-off { border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    footer :focus-visible { outline-color: var(--yellow); }
+
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
@@ -333,6 +366,7 @@
           <div class="hero-actions">
             <a href="#projects" class="btn c-blue">Lihat proyek</a>
             <a href="#contact" class="btn c-ink">Hubungi saya</a>
+            <button type="button" class="btn c-paper" id="motionOn" hidden>Putar animasi</button>
           </div>
         </div>
         <div class="hero-photo"><img src="avatar.png" width="1024" height="1536" alt="Ilustrasi Afif Niko memakai topi hitam dan hoodie biru" /></div>
@@ -342,7 +376,7 @@
         <div class="brick c-green"><strong>2+</strong> tahun pengalaman</div>
         <div class="brick c-red"><strong id="countSkills">10</strong> teknologi dan alat</div>
       </div>
-      <p class="build-hint" aria-hidden="true">Gulir untuk membangun</p>
+      <p class="build-hint" aria-hidden="true">Gulir untuk membuka laptop</p>
       </div>
     </section>
 
@@ -385,7 +419,10 @@
 
     <section id="skills" class="section skills">
       <div class="wrap">
-        <h2 class="slide">Keahlian</h2>
+        <div class="sec-head slide">
+          <h2>Keahlian</h2>
+          <button type="button" class="btn c-ink" id="brickBtn" hidden>Bongkar baloknya</button>
+        </div>
         <div class="wall" id="skillsWall"></div>
       </div>
     </section>
@@ -433,12 +470,22 @@
     <div class="wrap">
       <span>© <span id="year"></span> Afif Niko</span>
       <span>Yogyakarta, Indonesia</span>
+      <button type="button" class="motion-off" id="motionOff" hidden>Matikan animasi</button>
     </div>
   </footer>
 
   <script>
-    // Animasi hanya aktif bila pengguna tidak meminta gerakan dikurangi.
-    const ANIM = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Kalau perangkat meminta gerakan dikurangi, animasi mati sampai pengunjung menekan "Putar animasi".
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let optedIn = false;
+    try { optedIn = localStorage.getItem('animasi') === 'on'; } catch {}
+    const ANIM = !REDUCED || optedIn;
+    function setMotion(on) {
+      try { on ? localStorage.setItem('animasi', 'on') : localStorage.removeItem('animasi'); } catch {}
+      history.scrollRestoration = 'manual';
+      history.replaceState(null, '', location.pathname + location.search);
+      location.reload();
+    }
     document.documentElement.classList.toggle('anim', ANIM);
 
     // Tambah proyek atau keahlian cukup di dua daftar ini.
@@ -533,6 +580,10 @@
 
     $('#countProjects').textContent = PROJECTS.length;
     $('#countSkills').textContent = SKILLS.reduce((n, r) => n + r.items.length, 0);
+    $('#motionOn').hidden = ANIM;
+    $('#motionOff').hidden = !(REDUCED && optedIn);
+    $('#motionOn').addEventListener('click', () => setMotion(true));
+    $('#motionOff').addEventListener('click', () => setMotion(false));
     $('#year').textContent = new Date().getFullYear();
 
     // --- Navigasi ---
@@ -593,7 +644,7 @@
     const car = $('#car'), about = $('#about'), toTop = $('#toTop');
     let boost = 0;
     function onScroll() {
-      toTop.classList.toggle('show', scrollY > innerHeight * (ANIM ? 3 : 1));
+      toTop.classList.toggle('show', scrollY > innerHeight * (ANIM ? 3.4 : 1));
       const top = about.getBoundingClientRect().top;
       if (!ANIM || top < -80 || top > innerHeight + 80) return;
       const x = (1 - top / innerHeight) * (innerWidth + 160) * 0.9 - 130 + boost;
@@ -612,7 +663,71 @@
     });
     onScroll();
 
-    // --- Hero: tumpukan brick tersusun jadi potret, mengikuti scroll ---
+    // --- Kartu proyek miring mengikuti kursor ---
+    if (ANIM && matchMedia('(hover: hover)').matches) {
+      const grid = $('#projectsGrid');
+      const level = (card) => { card.classList.remove('tilting'); card.style.rotate = ''; };
+      grid.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.project');
+        grid.querySelectorAll('.tilting').forEach(c => c !== card && level(c));
+        if (!card) return;
+        const r = grid.getBoundingClientRect();
+        const w = card.offsetWidth, h = card.offsetHeight, x = Math.min(1, Math.max(0, (e.clientX - r.left - card.offsetLeft) / w)), y = Math.min(1, Math.max(0, (e.clientY - r.top - card.offsetTop) / h));
+        const rx = (.5 - y) * 11, ry = (x - .5) * 11, a = Math.hypot(rx, ry);
+        card.classList.add('tilting');
+        card.style.rotate = a > .1 ? `${rx / a} ${ry / a} 0 ${a}deg` : '';
+        card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
+      });
+      grid.addEventListener('pointerleave', () => grid.querySelectorAll('.tilting').forEach(level));
+    }
+
+    // --- Transisi antar bagian saat menu atau tombol ditekan ---
+    let moving = false;
+    if (ANIM) document.addEventListener('click', async (e) => {
+      const a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.hash.slice(1));
+      if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (moving) return;
+      moving = true;
+      const el = document.createElement('div'), rows = Math.max(6, Math.round(innerHeight / 120)), cols = Math.max(2, Math.round(innerWidth / 330));
+      const palette = ['c-blue', 'c-red', 'c-green', 'c-yellow'];
+      el.className = 'shutter'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = Array.from({ length: rows }, (_, r) => `<div>${Array.from({ length: cols }, (_, c) =>
+        `<span class="brick ${palette[(r * 3 + c + (c * r % 2)) % 4]}" style="--g:${2 + (r * 5 + c * 3) % 4}"></span>`).join('')}</div>`).join('');
+      document.body.append(el);
+      const slide = (out) => Promise.all([...el.children].map((row, i) => {
+        const side = i % 2 ? 101 : -101, k = [{ transform: `translateX(${side}%)` }, { transform: 'none' }];
+        return row.animate(out ? [{ transform: 'none' }, { transform: `translateX(${-side}%)` }] : k,
+          { duration: 330, delay: (rows - 1 - i) * 26, easing: out ? 'cubic-bezier(.6,0,.9,.4)' : 'cubic-bezier(.1,.7,.3,1)', fill: 'both' }).finished;
+      }));
+      try {
+        await slide(false);
+        history.pushState(null, '', a.hash);
+        // Adegan pembuka tidak perlu diputar ulang saat dilewati
+        to.scrollIntoView({ behavior: 'instant' });
+        to.tabIndex = -1; to.focus({ preventScroll: true });
+        updateActiveNav();
+        await new Promise(r => setTimeout(r, 90));
+        await slide(true);
+      } finally { el.remove(); moving = false; }
+    });
+
+    // --- Balok keahlian: tarik dan lempar. Mesin fisikanya dimuat saat bagian ini mendekat ---
+    if (ANIM) new IntersectionObserver((entries, ob) => {
+      if (!entries[0].isIntersecting) return;
+      ob.disconnect();
+      const s = document.createElement('script');
+      s.src = 'assets/skills.js';
+      s.onload = () => {
+        const btn = $('#brickBtn');
+        const play = BrickPlay($('#skillsWall'), (on) => { btn.textContent = on ? 'Susun lagi' : 'Bongkar baloknya'; });
+        btn.hidden = false;
+        btn.addEventListener('click', () => play.active ? play.reset() : play.toss());
+      };
+      document.head.append(s);
+    }, { rootMargin: '600px' }).observe($('#skills'));
+
+    // --- Hero: laptop terbuka, kodenya keluar jadi balok dan tersusun jadi potret. Semua mengikuti scroll ---
     // Peta warna dibuat dari avatar.png. Kalau avatar diganti, peta ini perlu dibuat ulang.
     const MOSAIC = {
       cols: 48, rows: 72,
@@ -620,9 +735,14 @@
       map: '................................................/................................................/...................ccc........................../................cccccccc......................../..............cccccccccccc....................../.............cccccccccccccc...................../............cccccccccccccccc..................../............ccccccccccccccccc.................../...........cccccccccccccccccc.................../...........cccccccccccccccccc.................../...........cccccccjcjcccccccc.................../.........ccccccmhlllhhmjccccc.................../........cccccjhhlllmjmlkmcjhl.................../.......ccccccjhllmjjmmkkljmhkl................../.......ccccccchlkmhdcmkikmlhkh................../.......cccccccjjmklhliiikkllmc................../..............jdmkkiiiiikklmc.................../...............llkkkiiiikkllc.................../...............klkhliiikkkhlj.................../...............hhmhiiiikkkhlhceeaa............../..............hlllhhhlikkmlklceeeaa............./............lliklllhhiikmmkklhcccaaaa.aaa......./...........klhiiikkklkimmlkkklheeaaaaaaaaaaa..../...........klhhiiiiiiihmlkkkkleeaeeaaaaeeeaa..../...........klhh.iiiiiiillkkkleeaeaaaaeeaaaeee.../............khh..kiiiiiillkdeeaeaaaeeeaaaaaae.../............ll....lkiiicccdeeeeeaaeceaaaaaaaa.../.............l....aeklccccceeeeeeceeaaaaaaaaae../..................aecccdccceeeeeceeaaaaaaaaaae../.................aaeecclllhgeeeeeeaaaaaaaaaaae../.................aaeechiiiileeeeeeaaaaaaaaaaae../...............eaaeeffdiiiiifeeeeeeaaaaaaaaaee../..............aaaaeedfekiiiikeeeeeeaaeaaaaaaeee./.............eaaaaeegceliiiiigeeeeeaeaaaaaaeeee./.............aaaaaaebeefiiiigaaeeeaeeaaaaaeeeee./............aaaeaaafgeeekiigaaaaeeeeaaaaaeeeeee./............aaaeaaaffeefdidaaaaaaeeaaaaaaaeeeee./............aaaeaaagfggfgdaaaaaaaeaaaeeeeaaaeee./............aeaeaaabebgggeaaaaaaaaaaeeeeeeeaaee./...........aaeaeaaabebbgeeeaaaaaaaaaaaaaaaeeaee./...........aaeeeaafgebbgeeeeaaaaaaaaaaaaaaaaaae./...........aaaeeaagffbfbfeeeaaaaeaaaaeeaaeeeeee./...........aaaeeaabffgffefeeeaaeeaaaaaaeeaaeeee./..........aaeaeeaabeeeeeegeeeaaeaaaaaaaaeeaeeee./..........aaeeeeaabeeeeeebeeeeaaaaaaaaaaeaeaeee./..........aaeeeeaggaeeeeebeeeeaaaaaaaaaeaaeaee../..........aaeeeeagfaeeeefgeeeeeaaaaaaaaeaaaeae../..........aaeeeeabaaeeaefgeeeeeaaaaaaaaeaaaeee../.........eaaeeceabaaeaeegfeeeeeeaaaaaaaeaaaeee../.........aeaaecafgaeaeeebfeeeeeeeaaaaaeeaaeeee../.........aeeaecagfaaaeeebeeeeeeeeeaaaaeeaaeee.../........aaeeaeeabaaaeeeebeeeeeeeeeeaaaeeaeeee.../.......aaaeeaeeabaaeeeefgeeeeeeeeeeeaaeeaeee..../.......aaaeeeeaggaeeeeefgeeeeeeeeeeeeaaeaeee..../......aaaaeeeaabfaaeeeegfeeeeeecceeeeeaeeee...../......eeaaaceaabaaeeeaabeeeeeeeeceeeeeeeee....../.......eeeaeaafgaaeeaaabeeeeeeeecceeeeeece....../.......eeeaeeagaeeeeaafgeeeeeeeeeeceeeecee....../.....aaaaaeeeageeeaaaegfeeeeeaeeeeecccecee....../.....aaaeeeeaafeeaaaeebeeeeeaeeeeeecceece......./.....eeaaeeaaeaaaaaeefdeeeaaaeeeeecceeeee......./.....eaeeeeaaaaaaaeeegeeeaaaeeeeeeceeeeee......./.....aaeeeaaaaaaaeeeefaaaaaaeeeeeceeeeeee......./....aaaeeaaaaaaaeaaaaaaaaaaeeeaeeeeeeeee......../...aaeeeaaaaaaaaaaaaaaaaaeeeeeaeeeeeeeee......../...aeeeaaaaaaaaaaaaaaaaaaeeeeaeeeeeeeeec......../...eeaaeaaaaaaaaaaeeaaaaaeeeaaeeeeeeeee........./...eaeeeaaaaaaaaaeeaaaaaaaceaaeeeeeeeee........./...aeeeaaaaaaaaaeeaaaaaaaaeaaaeeeeeeeee........./..aaaaeaaaaaaaaaeaaaaaaaaaeeeeeaeeeeeee........./.eaaaeeaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeee........./..eaeeeaaaaaaaaaaaeeeeeeaaeeeeeeeeeeeee.........'
     };
 
-    if (ANIM) startBuild();
+    // Adegan 3D dimuat hanya bila animasi aktif. Tanpa WebGL, versi 2D di bawah yang dipakai.
+    if (ANIM) {
+      const s = document.createElement('script');
+      s.src = 'assets/scene.js'; s.onload = s.onerror = startBuild;
+      document.head.append(s);
+    }
     function startBuild() {
-      const hero = $('#home'), stage = $('#stage'), canvas = $('#buildCanvas'), ctx = canvas.getContext('2d');
+      const hero = $('#home'), stage = $('#stage'), canvas = $('#buildCanvas');
       const img = stage.querySelector('.hero-photo img'), hint = $('.build-hint');
       const copy = [...stage.querySelectorAll('.hero-copy > *')], course = [...stage.querySelectorAll('.course .brick')];
       const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -632,19 +752,25 @@
       const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
       // Gabungkan sel sewarna yang bersebelahan jadi balok 1 sampai 4 stud
-      const pieces = [];
+      const all = [];
       MOSAIC.map.split('/').forEach((row, y) => {
         for (let x = 0; x < row.length;) {
           const c = row[x]; let n = 1;
           if (c === '.') { x++; continue; }
           const max = 1 + Math.floor(rnd() * 4);
           while (n < max && row[x + n] === c) n++;
-          pieces.push({ x, y, n, c: c.charCodeAt(0) - 97, sx: rnd(), sy: rnd(), rot: (rnd() - .5) * 5, wait: rnd(), fall: rnd() });
+          all.push({ x, y, n, c: c.charCodeAt(0) - 97, sx: rnd(), sy: rnd(), rot: (rnd() - .5) * 5, wait: rnd(), fall: rnd() });
           x += n;
         }
       });
 
-      let W, H, V, cell, dpr, box, pinStart, pinLength, sprites = {};
+      const scene = window.BrickScene ? BrickScene.create(canvas, all, MOSAIC) : null;
+      const ctx = scene ? null : canvas.getContext('2d');
+      const photo = stage.querySelector('.hero-photo');
+      stage.classList.toggle('is-3d', !!scene);
+      let mx = 0, my = 0, px = 0, py = 0;           // posisi kursor, menggeser kamera sedikit
+
+      let W, H, V, cell, dpr, box, pinStart, pinLength, big, visibleRows, pieces = [], sprites = {};
       function sprite(c, n) {
         const key = c + '_' + n;
         if (sprites[key]) return sprites[key];
@@ -662,84 +788,134 @@
         return sprites[key] = s;
       }
 
+      // Versi 2D: laptop terbuka, baris kode menyala, lalu pecah jadi balok. GO = saat balok mulai keluar
+      const GO = .24, BARS = [[0, .42], [.08, .52], [.08, .5], [.08, .46], [.08, .66], [0, .1], [0, .36]];
+      const TINT = ['#8fb4ff', '#5fd38a', '#ffcf1a', '#5fd38a', '#ffcf1a', '#ffffff', '#ff8a8f'];
+      let lap;
+      function drawLaptop(p, load) {
+        const out = ease(span(p, .46, .58)); if (out >= 1) return;
+        const { x, y, w, h } = lap, oy = out * V + (1 - ease(load)) * V, open = ease(span(p, .01, .12)), on = span(p, .1, .15);
+        ctx.save(); ctx.translate(0, oy);
+        const top = y + h * (1 - open);
+        ctx.fillStyle = '#dfe4ec'; ctx.fillRect(x - w * .03, top - h * .04, w * 1.06, h * open + h * .06);
+        ctx.fillStyle = '#070b16'; ctx.fillRect(x, top, w, h * open);
+        ctx.fillStyle = `rgba(16,32,77,${on})`; ctx.fillRect(x, top, w, h * open);
+        BARS.forEach(([a, b], i) => {
+          const t = span(p, .14 + i * .012, .16 + i * .012), gone = span(p, GO + i * .02, GO + .08 + i * .02);
+          ctx.globalAlpha = 1 - gone; ctx.fillStyle = TINT[i];
+          ctx.fillRect(x + w * (.07 + a), y + h * (.12 + i * .115), w * b * t, h * .05);
+        });
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#c3cad6'; ctx.fillRect(x - w * .1, y + h, w * 1.2, h * .07);
+        ctx.fillStyle = '#9aa4b5'; ctx.fillRect(x - w * .1, y + h * 1.07, w * 1.2, h * .025);
+        ctx.restore();
+      }
+
       function measure() {
         W = stage.clientWidth; H = stage.offsetHeight; dpr = Math.min(devicePixelRatio || 1, 2);
         const navH = $('.nav').offsetHeight;
         V = Math.min(H, innerHeight - navH);        // bagian adegan yang terlihat saat di-pin
         pinStart = hero.offsetTop - navH; pinLength = hero.offsetHeight - H;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        const s = stage.getBoundingClientRect(), r = img.getBoundingClientRect();
-        // Kotak gambar dengan object-fit: cover, rata atas
-        const w = Math.max(r.width, r.height / 1.5);
-        box = { x: r.left - s.left + (r.width - w) / 2, y: r.top - s.top, w, h: w * 1.5 };
+        // Gambar selebar kolom, menempel ke bawah, atau terpotong di bawah kalau kolomnya pendek
+        const s = stage.getBoundingClientRect(), r = photo.getBoundingClientRect(), w = r.width, h = w * 1.5;
+        const top = Math.max(24, r.height - h);
+        box = { x: r.left - s.left, y: r.top - s.top + top, w, h };
         cell = w / MOSAIC.cols; sprites = {};
+        // Dirakit besar di tengah, lalu bergeser ke posisi akhirnya
+        big = Math.min(Math.max(1, V * .88 / box.h), W * .96 / box.w, 1.7);
+        visibleRows = Math.min(MOSAIC.rows, V * .88 / (cell * big));
+        pieces = all.filter(b => b.y < visibleRows);
+        if (scene) {
+          Object.assign(img.style, { inset: 'auto', left: 0, top: top + 'px', width: w + 'px', height: h + 'px', maxHeight: 'none' });
+          scene.resize({ W, H, V, cb: cell * big, visible: visibleRows }); scene.redraw();
+          return;
+        }
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        const lw = Math.min(W * .7, V * .95, 720);
+        lap = { w: lw, h: lw * .6, x: (W - lw) / 2, y: V * .9 - lw * .6 };
       }
 
       function draw(p, load) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        const move = ease(span(p, .6, .8));
-        // Dirakit besar di tengah, lalu bergeser ke posisi akhirnya
-        const big = Math.min(Math.max(1, V * .88 / box.h), W * .96 / box.w, 1.7);
+        const move = ease(span(p, .68, .84));
         const k = big + (1 - big) * move;
-        const visibleRows = Math.min(MOSAIC.rows, V * .88 / (cell * big));
         const x0 = (W - box.w * big) / 2, y0 = V - visibleRows * cell * big;
         const ox = x0 + (box.x - x0) * move, oy = y0 + (box.y - y0) * move;
-        const c = cell * k, bottom = V;
-
-        const sweep = span(p, .56, .74);            // gambar asli terbuka dari bawah ke atas
+        const c = cell * k;
+        const sweep = span(p, .65, .8);             // gambar asli terbuka dari bawah ke atas
         const line = visibleRows - sweep * (visibleRows + 14);
+        drawText(p);
+        if (scene) {
+          img.style.visibility = sweep > 0 ? 'visible' : 'hidden';
+          img.style.transform = move === 1 ? '' : `translate(${ox - box.x}px, ${oy - box.y}px) scale(${k})`;
+          img.style.clipPath = line > 0 ? `inset(${line / MOSAIC.rows * 100}% 0 0 0)` : '';
+          scene.render(p, load, { ox, oy, c, sweep, line, mx, my });
+          return;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        drawLaptop(p, load);
         if (sweep > 0) {
           ctx.save(); ctx.beginPath(); ctx.rect(0, oy + line * c, W, H * 2); ctx.clip();
           ctx.drawImage(img, ox, oy, box.w * k, box.h * k); ctx.restore();
         }
         for (const b of pieces) {
-          if (b.y >= visibleRows) continue;
           const gone = sweep > 0 ? clamp((b.y + 1 - line) / 14) : 0;
           if (gone >= 1) continue;
           const order = (1 - b.y / visibleRows) * .8 + b.wait * .2;
-          const t = ease(span(p, order * .34, .16 + order * .34));
-          const w = b.n * c, tx = ox + b.x * c + w / 2, ty = oy + b.y * c + c / 2;
-          // Tumpukan awal: lebih tinggi di tengah
-          const spread = (b.sx - .5) * 2, hill = (1 - spread * spread) * .3 + .05;
-          const sx = W / 2 + spread * W * .54, sy = bottom - b.sy * V * hill - c * .3;
-          const drop = (1 - clamp(load * 1.6 - b.wait * .6) ** 2) * -H * 1.1;
-          let x = sx + (tx - sx) * t, y = sy + (ty - sy) * t - Math.sin(t * Math.PI) * H * .1 * (.4 + b.fall) + drop * (1 - t);
-          let r = b.rot * (1 - t);
+          const raw = span(p, GO + order * .22, GO + .16 + order * .22);
+          if (raw <= 0) continue;
+          const t = 1 - (1 - raw) ** 2.2, arc = Math.sin(raw * Math.PI), i = Math.floor(b.sx * BARS.length), bar = BARS[i];
+          const tx = ox + (b.x + b.n / 2) * c, ty = oy + (b.y + .5) * c, ang = b.wait * 6.28 + raw * 6;
+          const sx = lap.x + lap.w * (.07 + bar[0] + bar[1] * b.sy), sy = lap.y + lap.h * (.145 + i * .115);
+          let x = sx + (tx - sx) * t + arc * Math.cos(ang) * W * .25 * b.fall, y = sy + (ty - sy) * t + arc * Math.sin(ang) * V * .25 * b.fall;
+          const size = c * Math.min(1, .35 + raw * 2.5), w = b.n * size;
+          let r = arc * b.rot * 1.4;
           if (gone > 0) { y += gone * gone * H * .35; x += (b.fall - .5) * gone * 90; r += (b.fall - .5) * gone * 3; ctx.globalAlpha = 1 - gone; }
           const co = Math.cos(r), si = Math.sin(r);
           ctx.setTransform(dpr * co, dpr * si, -dpr * si, dpr * co, dpr * x, dpr * y);
-          ctx.drawImage(sprite(b.c, b.n), -w / 2, -c / 2, w + .4, c + .4);
+          ctx.drawImage(sprite(b.c, b.n), -w / 2, -size / 2, w + .4, size + .4);
           ctx.globalAlpha = 1;
         }
+      }
 
-        const hide = clamp(p / .1);
+      function drawText(p) {
+        const hide = clamp((p - .02) / .08);
         hint.style.opacity = 1 - hide; hint.style.transform = `translateY(${-hide * 60}px)`;
         copy.forEach((el, i) => {
-          const t = 1 - (1 - span(p, .74 + i * .04, .86 + i * .04)) ** 3;
+          const t = 1 - (1 - span(p, .8 + i * .03, .9 + i * .03)) ** 3;
           el.style.opacity = t; el.style.visibility = t ? '' : 'hidden';
           el.style.transform = t < 1 ? `translateX(${(t - 1) * 90}px) rotate(${(t - 1) * 3}deg)` : '';
         });
         course.forEach((el, i) => {
-          const t = 1 - (1 - span(p, .6 + i * .04, .72 + i * .04)) ** 3;
+          const t = 1 - (1 - span(p, .69 + i * .03, .78 + i * .03)) ** 3;
           el.style.opacity = t ? 1 : 0; el.style.transform = t < 1 ? `translateY(${(1 - t) * 115}%)` : '';
         });
       }
 
-      let cur = 0, running = false, born = performance.now();
+      let cur = 0, last = 0, slow = 16, running = false, born = performance.now();
       const target = () => clamp((scrollY - pinStart) / pinLength);
       function frame(now) {
-        const goal = target(), load = clamp((now - born) / 1000);
-        cur += (goal - cur) * .16;
+        const goal = target(), load = clamp((now - born) / 1300);
+        // Berdasarkan waktu, jadi sama halusnya di layar 60 Hz maupun 144 Hz
+        const dt = last ? Math.min(400, now - last) : 16, k = 1 - Math.exp(-dt / 220);
+        mx += (px - mx) * k; my += (py - my) * k;
+        // Kalau rata-rata di bawah sekitar 30 fps, sederhanakan adegan 3D
+        if (last && now - last < 250) { slow = slow * .95 + (now - last) * .05; if (scene && slow > 34) { scene.relax(); slow = 16; } }
+        last = now;
+        cur += (goal - cur) * (1 - Math.exp(-dt / 95));
         if (Math.abs(goal - cur) < .0004) cur = goal;
         draw(cur, load);
-        running = cur !== goal || load < 1;
-        if (running) requestAnimationFrame(frame);
+        running = cur !== goal || load < 1 || (scene && cur < .62 && Math.hypot(px - mx, py - my) > .004);
+        if (running) requestAnimationFrame(frame); else last = 0;
       }
       function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
       function reset() { measure(); wake(); }
 
       addEventListener('scroll', wake, { passive: true });
+      if (scene && matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => {
+        px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; if (cur < .62) wake();
+      }, { passive: true });
       new ResizeObserver(reset).observe(stage);
       addEventListener('resize', reset, { passive: true });
       (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => {
