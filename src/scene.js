@@ -19,7 +19,7 @@ const YELLOW = '#ffcf1a', FOV = 32, GO = .27;   // GO = saat kode mulai keluar d
 const K = '#8fb4ff', T = '#ffffff', S = '#ffcf1a', G = '#5fd38a', R = '#ff8a8f';
 const CODE = [
   [0, [K, 'const '], [T, 'afif = {']],
-  [1, [G, 'nama'], [T, ': '], [S, "'Afif Niko'"], [T, ',']],
+  [1, [G, 'nama'], [T, ': '], [S, "'Afif Niko Sarputra'"], [T, ',']],
   [1, [G, 'panggilan'], [T, ': '], [S, "'Nickss'"], [T, ',']],
   [1, [G, 'kota'], [T, ': '], [S, "'Yogyakarta'"], [T, ',']],
   [1, [G, 'stack'], [T, ': ['], [S, "'JS'"], [T, ', '], [S, "'Flutter'"], [T, '],']],
