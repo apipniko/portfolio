@@ -225,6 +225,7 @@ function create(canvas, all, mosaic) {
       b.mesh.setMatrixAt(b.i, m.compose(v, qa, one.setScalar(Math.max(.0001, s))));
     }
     for (const q of meshes) q.instanceMatrix.needsUpdate = true;
+    for (const q of meshes) q.visible = !done;
     renderer.render(scene, camera);
     if (broken) throw new Error('shader');
   }
