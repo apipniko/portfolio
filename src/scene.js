@@ -1,5 +1,5 @@
 // Adegan hero 3D. Sumber dari assets/scene.js.
-// Bangun ulang: npm i three esbuild && npx esbuild src/scene.js --bundle --minify --format=iife --outfile=assets/scene.js
+// Bangun ulang: cd src && npm install && npm run build:scene
 import {
   BufferAttribute, WebGLRenderer, Scene, PerspectiveCamera, Color, Group, Mesh, InstancedMesh, Object3D, Vector3, Quaternion, Euler, Matrix4,
   CylinderGeometry, TorusGeometry, PlaneGeometry, CanvasTexture, SRGBColorSpace, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial,

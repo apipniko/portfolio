@@ -1,5 +1,5 @@
 // Balok keahlian yang bisa ditarik dan dilempar.
-// Bangun ulang: npm i matter-js esbuild && npx esbuild src/skills.js --bundle --minify --format=iife --outfile=assets/skills.js
+// Bangun ulang: cd src && npm install && npm run build:skills
 import Matter from 'matter-js';
 const { Engine, Bodies, Body, Composite, Constraint } = Matter;
 

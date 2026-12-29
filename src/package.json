@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-src",
+  "private": true,
+  "description": "Sumber adegan hero 3D dan balok keahlian. Hasilnya ditulis ke ../assets.",
+  "scripts": {
+    "build": "npm run build:scene && npm run build:skills",
+    "build:scene": "esbuild scene.js --bundle --minify --format=iife --legal-comments=none --outfile=../assets/scene.js",
+    "build:skills": "esbuild skills.js --bundle --minify --format=iife --legal-comments=none --outfile=../assets/skills.js"
+  },
+  "dependencies": {
+    "matter-js": "0.20.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
