@@ -1,0 +1,5 @@
+# Hasil kerja dan backup lokal
+Claude outputs/
+
+# Paket untuk membangun ulang src/
+node_modules/
