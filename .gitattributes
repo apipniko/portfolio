@@ -1,0 +1,6 @@
+# Simpan teks dengan akhir baris LF supaya file tidak terlihat berubah di Windows
+* text=auto
+*.webp binary
+*.png binary
+*.jpg binary
+*.woff2 binary
