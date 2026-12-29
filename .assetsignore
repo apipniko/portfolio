@@ -1,0 +1,9 @@
+# File yang tidak perlu ikut dipublikasikan ke afifniko.my.id
+.git
+.gitignore
+.gitattributes
+.assetsignore
+node_modules
+src
+README.md
+wrangler.jsonc
