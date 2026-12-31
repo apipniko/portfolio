@@ -580,6 +580,13 @@
         url: 'https://github.com/apipniko/GreenGrowth'
       },
       {
+        title: 'Rapid Rush',
+        category: 'Lainnya',
+        desc: 'Game arcade berbasis browser: hindari rintangan, bertahan selama mungkin, dan kejar skor tertinggi.',
+        tech: ['HTML', 'CSS', 'JavaScript'],
+        url: 'rapid-rush/index.html'
+      },
+      {
         title: 'KampusAbsen',
         category: 'Mobile',
         desc: 'Absensi kuliah dengan verifikasi wajah. Proyek tim, saya mengerjakan rekap absensi untuk dosen, pembatasan akses per peran, dan pengamanan data wajah.',
@@ -623,7 +630,7 @@
           ${p.img ? `<img src="assets/projects/${p.img}" alt="${p.alt}" decoding="async"${p.crop ? ` style="object-position:${p.crop}"` : ''} />` : ''}
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
-          <div class="project-foot"><span>${p.tech.join(', ')}</span><span class="project-link">Lihat di GitHub</span></div>
+          <div class="project-foot"><span>${p.tech.join(', ')}</span><span class="project-link">Buka proyek</span></div>
         </a>`).join('');
       // Daftar pendek digandakan supaya deretannya tetap penuh saat berputar
       const room = innerWidth + grid.firstElementChild.offsetWidth * 1.3;
